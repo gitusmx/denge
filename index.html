@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Denge">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" id="meta-theme" content="#f2f5fa">
 <link rel="icon" id="fav-icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1a4a'/%3E%3Crect x='12' y='16' width='12' height='32' rx='4' fill='%232447c9'/%3E%3Crect x='27' y='24' width='12' height='24' rx='4' fill='%2312b5a6'/%3E%3Crect x='42' y='12' width='10' height='36' rx='4' fill='%23f2503e'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" id="apple-icon" href="">
@@ -39,7 +39,7 @@ body{
   color:var(--ink);
   font:15px/1.45 var(--f2);
   overscroll-behavior-y:none;
-  padding-top:var(--sat);
+  padding-top:0;
   padding-bottom:var(--sab);
   padding-left:var(--sal);
   padding-right:var(--sar);
@@ -64,7 +64,7 @@ header{
   position:sticky;top:0;z-index:20;
   background:color-mix(in srgb,var(--bg) 86%,transparent);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  margin:0 -18px;padding:12px 18px;
+  margin:0 -18px;padding:calc(12px + var(--sat)) 18px 12px;
   border-bottom:1px solid transparent;
 }
 header.scrolled{border-bottom-color:var(--ln2)}
@@ -161,6 +161,48 @@ label{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
 .cl{fill:var(--mut);font:600 13px var(--f2)}
 .pt{font:600 12px var(--f2)}
 .nt{fill:var(--ink);font:500 13px var(--f2)}
+
+/* Mobile Native Donut + Stacked Bars Card */
+.mchart{
+  background:var(--pn);border-radius:22px;padding:16px;
+  box-shadow:inset 0 0 0 1.5px var(--ln);
+}
+.mchart-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.mchart-title{font:700 14px var(--f1);letter-spacing:-.03em}
+.mchart-seg{
+  display:flex;gap:3px;padding:3px;border-radius:99px;
+  background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln);
+}
+.mchart-seg button{
+  border:0;background:none;padding:6px 11px;border-radius:99px;
+  font-size:12px;font-weight:600;color:var(--mut);min-height:30px;
+}
+.mchart-seg button.on{background:var(--ink);color:var(--bg)}
+.mchart-body{display:grid;grid-template-columns:148px 1fr;gap:14px;align-items:center}
+.donut-box{position:relative;width:148px;height:148px;margin:0 auto}
+.donut-box svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut-mid{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;pointer-events:none;
+  padding:16px;
+}
+.donut-big{font:700 22px/1.05 var(--f1);letter-spacing:-.04em}
+.donut-sub{font-size:11px;font-weight:600;color:var(--mut);margin-top:3px}
+.mleg{display:grid;gap:7px;min-width:0}
+.mleg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;min-width:0}
+.mleg-l{display:flex;align-items:center;gap:7px;min-width:0}
+.mleg-dot{width:10px;height:10px;border-radius:3px;flex:none}
+.mleg-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.mleg-p{font-weight:700;font-variant-numeric:tabular-nums;flex:none;font-size:12.5px}
+.mbars{display:grid;gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln2)}
+.mbar-row{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:10px}
+.mbar-lbl{font-size:12px;font-weight:600;color:var(--mut)}
+.mbar-track{
+  display:flex;gap:2px;height:20px;border-radius:7px;overflow:hidden;
+  background:var(--ln2);align-items:center;
+}
+.mbar-seg{height:100%;min-width:0;border-radius:4px;transition:flex .3s ease}
+.mbar-empty{font-size:11px;color:var(--mut);padding-left:9px;font-weight:500}
 
 /* Asset Rows */
 .row{
@@ -379,7 +421,7 @@ textarea.in{
 /* Mobile Breakpoint (iPhone 13: 390px) */
 @media(max-width:680px){
   #app{padding:0 16px calc(92px + var(--sab))}
-  header{margin:0 -16px;padding:12px 16px}
+  header{margin:0 -16px;padding:calc(10px + var(--sat)) 16px 10px}
   .desk-nav{display:none}
   .mob-nav{display:flex}
   .hero{margin:18px 0 14px;gap:16px}
@@ -485,7 +527,7 @@ const THEMES={
 /* ===== 2. STATE & PERSISTENCE ===== */
 const DEF=()=>({
   cur:'₺',cash:'',mode:'buy',view:'sepet',
-  theme:'iznik',scheme:'system',advSeed:0,
+  theme:'iznik',scheme:'system',advSeed:0,chartTab:'auto',
   a:[
     {n:'BIST 100',h:'',t:'35'},
     {n:'S&P 500',h:'',t:'30'},
@@ -500,6 +542,7 @@ if(!THEMES[S.theme])S.theme='iznik';
 if(!['system','light','dark'].includes(S.scheme))S.scheme='system';
 if(!['sepet','analiz','ayar'].includes(S.view))S.view='sepet';
 if(typeof S.advSeed!=='number')S.advSeed=0;
+if(!['auto','cur','post','w'].includes(S.chartTab))S.chartTab='auto';
 
 const sv=()=>{try{localStorage.setItem('denge.v1',JSON.stringify(S))}catch(e){}};
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -982,15 +1025,77 @@ function buildAdvice(c,sc){
 }
 
 /* ===== 6. ALLUVIAL SVG CHART (Mobile-aware labels) ===== */
+function mobChart(c){
+  const C=getCols();
+  const activeKey=S.chartTab==='auto'?(c.tot>0?'cur':'w'):S.chartTab;
+  const arr=activeKey==='cur'?c.cur:(activeKey==='post'?c.post:c.w);
+  const sumArr=arr.reduce((a,b)=>a+b,0);
+  const r=56,circ=2*Math.PI*r;
+  let off=0,segs='';
+  if(sumArr>0.001){
+    arr.forEach((v,i)=>{
+      if(v<=0.001)return;
+      const len=v*circ;
+      const gap=arr.filter(x=>x>0.001).length>1?2.2:0;
+      segs+=`<circle cx="74" cy="74" r="${r}" fill="none" stroke="${C[i%8][0]}" stroke-width="22" stroke-dasharray="${Math.max(1,len-gap)} ${circ}" stroke-dashoffset="${-off}"/>`;
+      off+=len;
+    });
+  }else{
+    segs=`<circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--ln)" stroke-width="22" stroke-dasharray="6 6"/>`;
+  }
+  const midBig=activeKey==='cur'?(c.tot>0?`%${f0(c.ob)}`:'Boş'):(activeKey==='post'?(c.T>0?`%${f0(c.oa)}`:'Boş'):`${S.a.length}`);
+  const midSub=activeKey==='cur'?(c.tot>0?'Hedef uyumu':'Tutar gir'):(activeKey==='post'?(c.T>0?'İşlem sonrası':'Tutar gir'):'Hedef varlık');
+
+  const leg=S.a.map((a,i)=>{
+    const pct=arr[i]*100;
+    return `<div class="mleg-row">
+      <div class="mleg-l"><span class="mleg-dot" style="background:${C[i%8][0]}"></span><span class="mleg-n">${E(a.n||'Adsız')}</span></div>
+      <span class="mleg-p">%${pct>0&&pct<10?f1(pct):f0(pct)}</span>
+    </div>`;
+  }).join('');
+
+  const barRow=(lbl,vals,hasData)=>{
+    if(!hasData)return `<div class="mbar-row"><span class="mbar-lbl">${lbl}</span><div class="mbar-track"><span class="mbar-empty">Tutar girilmedi</span></div></div>`;
+    return `<div class="mbar-row"><span class="mbar-lbl">${lbl}</span><div class="mbar-track">${vals.map((v,i)=>v>0.002?`<span class="mbar-seg" style="flex:${v};background:${C[i%8][0]}"></span>`:'').join('')}</div></div>`;
+  };
+
+  return `<div class="mchart">
+    <div class="mchart-top">
+      <span class="mchart-title">Dağılım</span>
+      <div class="mchart-seg">
+        <button data-ct="cur" class="${activeKey==='cur'?'on':''}">Şimdi</button>
+        <button data-ct="post" class="${activeKey==='post'?'on':''}">Sonra</button>
+        <button data-ct="w" class="${activeKey==='w'?'on':''}">Hedef</button>
+      </div>
+    </div>
+    <div class="mchart-body">
+      <div class="donut-box">
+        <svg viewBox="0 0 148 148" role="img" aria-label="Portföy dağılım halkası">
+          <circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--ln2)" stroke-width="22"/>
+          ${segs}
+        </svg>
+        <div class="donut-mid"><span class="donut-big">${midBig}</span><span class="donut-sub">${midSub}</span></div>
+      </div>
+      <div class="mleg">${leg}</div>
+    </div>
+    <div class="mbars">
+      ${barRow('Şimdi',c.cur,c.tot>0)}
+      ${barRow('Sonra',c.post,c.T>0)}
+      ${barRow('Hedef',c.w,c.tSum>0)}
+    </div>
+  </div>`;
+}
+
 function alluv(c){
-  const mob=window.innerWidth<=520;
-  const W=mob?520:760,H=mob?200:210,Y=34,cw=mob?40:44;
-  const pad=mob?108:150;
+  if(window.innerWidth<=680)return mobChart(c);
+  const W=760,H=210,Y=34,cw=44,pad=150;
   const x=[pad,(W-cw)/2,W-pad-cw];
   const cols=[c.cur,c.post,c.w],C=getCols();
+  const has=[c.tot>0,c.T>0,c.tSum>0];
   const tops=cols.map(a=>{let y=Y;return a.map(v=>{const t=y;y+=v*H;return t})});
   let s='';
   for(const k of [0,1]){
+    if(!has[k]||!has[k+1])continue;
     const x1=x[k]+cw,x2=x[k+1],m=(x1+x2)/2;
     S.a.forEach((a,i)=>{
       const h1=cols[k][i]*H,h2=cols[k+1][i]*H;
@@ -1001,14 +1106,17 @@ function alluv(c){
   }
   ['Şimdi','Sonra','Hedef'].forEach((l,k)=>{
     s+=`<text x="${x[k]+cw/2}" y="18" text-anchor="middle" class="cl">${l}</text>`;
+    if(!has[k]){
+      s+=`<rect x="${x[k]}" y="${Y}" width="${cw}" height="${H}" rx="6" fill="none" stroke="var(--ln)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+      return;
+    }
     S.a.forEach((a,i)=>{
       const v=cols[k][i],h=v*H;if(v<=.0005)return;const y=tops[k][i];
       s+=`<rect x="${x[k]}" y="${y}" width="${cw}" height="${Math.max(h,.5)}" rx="3" fill="${C[i%8][0]}" style="stroke:var(--bg);stroke-width:1.5"/>`;
       if(h>=16)s+=`<text x="${x[k]+cw/2}" y="${y+h/2+4}" text-anchor="middle" fill="${C[i%8][1]}" class="pt">${f0(v*100)}%</text>`;
       if(h>=13&&k!==1){
-        const maxCh=mob?11:16;
-        const lbl=a.n.length>maxCh?a.n.slice(0,maxCh-1)+'…':a.n;
-        s+=`<text x="${k?x[k]+cw+8:x[k]-8}" y="${y+h/2+4}" text-anchor="${k?'start':'end'}" class="nt">${E(lbl)}</text>`;
+        const lbl=a.n.length>16?a.n.slice(0,15)+'…':a.n;
+        s+=`<text x="${k?x[k]+cw+10:x[k]-10}" y="${y+h/2+4}" text-anchor="${k?'start':'end'}" class="nt">${E(lbl)}</text>`;
       }
     });
   });
@@ -1512,6 +1620,9 @@ app.addEventListener('input',e=>{
 
 function handleAction(b){
   const d=b.dataset;
+  if(d.ct){
+    S.chartTab=d.ct;sv();upd();return;
+  }
   if(d.m){
     S.mode=d.m;
     app.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===S.mode));
