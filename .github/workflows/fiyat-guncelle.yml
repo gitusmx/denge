@@ -37,9 +37,9 @@ jobs:
               return r.read().decode('utf-8', errors='ignore')
 
           def strip_html(html):
-            html = re.sub(r'<(?:script|style)[^>]*>[sS]*?</(?:script|style)>', ' ', html, flags=re.I)
+            html = re.sub(r'<(?:script|style)[^>]*>[\s\S]*?<\x2f(?:script|style)>', ' ', html, flags=re.I)
             txt = re.sub(r'<[^>]+>', ' ', html)
-            return re.sub(r'&nbsp;|&#160;|s+', ' ', txt)
+            return re.sub(r'&nbsp;|&#160;|\s+', ' ', txt)
 
           def parse_num(s):
             s = s.strip().replace(' ', '')
@@ -77,9 +77,9 @@ jobs:
             if code in prices: continue
             try:
               txt = strip_html(get_url(f'https://fon.org.tr/fon/{code}', timeout=12))
-              m = re.search(r'(d+[.,]d{2,6})s*(?:₺|TL)s*/s*pay', txt, re.I)
+              m = re.search(r'(\d+[.,]\d{2,6})\s*(?:₺|TL)\s*/\s*pay', txt, re.I)
               if not m:
-                m = re.search(r'Birims*Fiyat[ıi]?[^0-9]{0,40}(d+[.,]d{2,6})', txt, re.I)
+                m = re.search(r'Birim\s*Fiyat[ıi]?[^0-9]{0,40}(\d+[.,]\d{2,6})', txt, re.I)
               if m:
                 v = parse_num(m.group(1))
                 if v: prices[code] = v; sources[code] = 'fon.org.tr'
@@ -97,7 +97,7 @@ jobs:
             try:
               txt = strip_html(get_url(burl, timeout=18))
               for code in missing:
-                m = re.search(rf'{code}.{{0,140}}?(d+,d{{4,6}})', txt)
+                m = re.search(rf'\b{code}\b.{{0,140}}?\b(\d+,\d{{4,6}})\b', txt)
                 if m:
                   v = parse_num(m.group(1))
                   if v: prices[code] = v; sources[code] = bname
