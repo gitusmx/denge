@@ -16,66 +16,178 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Fiyatları çek ve prices.json oluştur
+      - name: Çoklu kaynaktan fiyatları çek ve prices.json oluştur
         run: |
           python3 - << 'PY'
-          import json, urllib.request, datetime
+          import json, re, urllib.request, http.cookiejar, datetime
 
           TEFAS = ['OJK', 'BGP', 'KGM', 'AFA', 'AFT']
           BIST = ['ZPX30']
           prices = {}
+          sources = {}
+          UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
 
-          # 1) TEFAS fon fiyatları
-          today = datetime.date.today()
-          start = (today - datetime.timedelta(days=7)).strftime('%d.%m.%Y')
-          end = today.strftime('%d.%m.%Y')
-          for code in TEFAS:
-            try:
-              req = urllib.request.Request(
-                'https://www.tefas.gov.tr/api/DB/BindHistoryInfo',
-                data=f'fontip=YAT&fonkod={code}&bastarih={start}&bittarih={end}'.encode(),
-                headers={'Content-Type':'application/x-www-form-urlencoded','User-Agent':'Mozilla/5.0','Referer':'https://www.tefas.gov.tr/TarihselVeriler.aspx'}
-              )
-              res = json.loads(urllib.request.urlopen(req, timeout=15).read().decode())
-              rows = res.get('data') or []
-              if rows:
-                prices[code] = round(float(rows[-1]['FIYAT']), 6)
-            except Exception as e:
-              print('TEFAS skip', code, e)
+          def get_url(url, headers=None, data=None, opener=None, timeout=15):
+            h = {'User-Agent': UA, 'Accept-Language': 'tr-TR,tr;q=0.9,en;q=0.8'}
+            if headers: h.update(headers)
+            req = urllib.request.Request(url, data=data, headers=h)
+            fn = opener.open if opener else urllib.request.urlopen
+            with fn(req, timeout=timeout) as r:
+              return r.read().decode('utf-8', errors='ignore')
 
-          # 2) BIST BYF / Hisse ve Döviz (Yahoo Finance)
-          yahoo_map = {c: c + '.IS' for c in BIST}
-          yahoo_map.update({'USD': 'USDTRY=X', 'EUR': 'EURTRY=X'})
-          for k, ysym in yahoo_map.items():
-            try:
-              req = urllib.request.Request(
-                f'https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?range=5d&interval=1d',
-                headers={'User-Agent':'Mozilla/5.0'}
-              )
-              res = json.loads(urllib.request.urlopen(req, timeout=15).read().decode())
-              meta = res['chart']['result'][0]['meta']
-              prices[k] = round(float(meta['regularMarketPrice']), 4)
-            except Exception as e:
-              print('Yahoo skip', k, e)
+          def parse_tr_num(s):
+            s = s.strip().replace(' ', '')
+            if ',' in s and '.' in s: s = s.replace('.', '').replace(',', '.')
+            elif ',' in s: s = s.replace(',', '.')
+            v = float(s)
+            return round(v, 6) if v > 0 else None
 
-          # 3) Kripto (TRY)
+          # --- Bulk caches for fallback Turkish finance pages ---
+          bulk_cache = {}
+          def get_bulk(name, url):
+            if name not in bulk_cache:
+              try: bulk_cache[name] = get_url(url, timeout=18)
+              except Exception as e:
+                print('Bulk fail', name, e)
+                bulk_cache[name] = ''
+            return bulk_cache[name]
+
+          # --- TEFAS session opener ---
+          tefas_cj = http.cookiejar.CookieJar()
+          tefas_op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(tefas_cj))
+          tefas_ready = False
           try:
-            url = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,tether&vs_currencies=try'
-            cg = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'}), timeout=15).read().decode())
-            if 'bitcoin' in cg: prices['BTC'] = round(float(cg['bitcoin']['try']), 2)
-            if 'ethereum' in cg: prices['ETH'] = round(float(cg['ethereum']['try']), 2)
-            if 'solana' in cg: prices['SOL'] = round(float(cg['solana']['try']), 2)
-            if 'tether' in cg: prices['USDT'] = round(float(cg['tether']['try']), 4)
+            get_url('https://www.tefas.gov.tr/TarihselVeriler.aspx', opener=tefas_op, timeout=12)
+            tefas_ready = True
           except Exception as e:
-            print('Crypto skip', e)
+            print('TEFAS init skip:', e)
+
+          today = datetime.date.today()
+          start = (today - datetime.timedelta(days=10)).strftime('%d.%m.%Y')
+          end = today.strftime('%d.%m.%Y')
+
+          def fetch_tefas_fund(code):
+            # Kaynak 1: fon.org.tr (temiz sunucu taraflı HTML)
+            try:
+              html = get_url(f'https://fon.org.tr/fon/{code}', timeout=12)
+              m = re.search(r'(d+[.,]d{2,6})s*(?:₺|TL)s*/s*pay', html, re.I)
+              if not m:
+                m = re.search(r'Birims*Fiyat[^0-9]{0,40}(d+[.,]d{2,6})', html, re.I)
+              if m:
+                v = parse_tr_num(m.group(1))
+                if v: return v, 'fon.org.tr'
+            except Exception as e:
+              print(code, 'fon.org.tr fail:', e)
+
+            # Kaynak 2: Resmi TEFAS API (cookie oturumu ile)
+            if tefas_ready:
+              try:
+                raw = get_url(
+                  'https://www.tefas.gov.tr/api/DB/BindHistoryInfo',
+                  data=f'fontip=YAT&fonkod={code}&bastarih={start}&bittarih={end}'.encode(),
+                  headers={'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest','Referer':'https://www.tefas.gov.tr/TarihselVeriler.aspx'},
+                  opener=tefas_op, timeout=12
+                )
+                rows = json.loads(raw).get('data') or []
+                if rows:
+                  v = round(float(rows[-1]['FIYAT']), 6)
+                  if v > 0: return v, 'tefas.gov.tr'
+              except Exception as e:
+                print(code, 'tefas.gov.tr fail:', e)
+
+            # Kaynak 3: ING Bank TEFAS tablosu (tek istekte tüm fonlar)
+            html = get_bulk('ing', 'https://www.ing.com.tr/tr/bilgi-destek/yatirim/fon-fiyatlari-detayli')
+            if html:
+              m = re.search(rf'{code}s*[-–].{{0,180}}?>(d+,d{{4,6}})<', html, re.S)
+              if m:
+                v = parse_tr_num(m.group(1))
+                if v: return v, 'ing.com.tr'
+
+            # Kaynak 4: İstanbul Ticaret Gazetesi TEFAS tablosu
+            html = get_bulk('itg', 'https://istanbulticaretgazetesi.com/finans/fonlar')
+            if html:
+              m = re.search(rf'{code}.{{0,220}}?(d+,d{{4,6}})', html, re.S)
+              if m:
+                v = parse_tr_num(m.group(1))
+                if v: return v, 'istanbulticaretgazetesi'
+
+            # Kaynak 5: Fintables fon sayfası
+            try:
+              html = get_url(f'https://fintables.com/fonlar/{code}', timeout=12)
+              m = re.search(r'"price"s*:s*(d+.d+)', html)
+              if m:
+                v = round(float(m.group(1)), 6)
+                if v > 0: return v, 'fintables.com'
+            except Exception as e:
+              print(code, 'fintables fail:', e)
+
+            return None, None
+
+          for code in TEFAS:
+            val, src = fetch_tefas_fund(code)
+            if val:
+              prices[code] = val
+              sources[code] = src
+
+          # --- BIST & Döviz (Yahoo query1 -> query2 -> ER-API fallback) ---
+          def fetch_yahoo(ysym):
+            for host in ('query1.finance.yahoo.com', 'query2.finance.yahoo.com'):
+              try:
+                raw = get_url(f'https://{host}/v8/finance/chart/{ysym}?range=5d&interval=1d', timeout=12)
+                meta = json.loads(raw)['chart']['result'][0]['meta']
+                v = round(float(meta['regularMarketPrice']), 4)
+                if v > 0: return v, host
+              except Exception as e:
+                print(ysym, host, 'fail:', e)
+            return None, None
+
+          for c in BIST:
+            v, src = fetch_yahoo(c + '.IS')
+            if v: prices[c] = v; sources[c] = src
+
+          for fx, ysym in [('USD', 'USDTRY=X'), ('EUR', 'EURTRY=X')]:
+            v, src = fetch_yahoo(ysym)
+            if not v:
+              try:
+                er = json.loads(get_url(f'https://open.er-api.com/v6/latest/{fx}', timeout=12))
+                v = round(float(er['rates']['TRY']), 4); src = 'open.er-api.com'
+              except Exception: pass
+            if v: prices[fx] = v; sources[fx] = src
+
+          # --- Kripto (Binance TRY -> CoinGecko TRY -> Yahoo USD*USDTRY) ---
+          for sym, cg_id in [('BTC','bitcoin'), ('ETH','ethereum'), ('SOL','solana'), ('USDT','tether')]:
+            # Kaynak 1: Binance
+            try:
+              b = json.loads(get_url(f'https://api.binance.com/api/v3/ticker/price?symbol={sym}TRY', timeout=10))
+              v = round(float(b['price']), 4 if sym=='USDT' else 2)
+              if v > 0: prices[sym] = v; sources[sym] = 'binance'; continue
+            except Exception: pass
+            # Kaynak 2: CoinGecko
+            try:
+              cg = json.loads(get_url(f'https://api.coingecko.com/api/v3/simple/price?ids={cg_id}&vs_currencies=try', timeout=12))
+              v = round(float(cg[cg_id]['try']), 4 if sym=='USDT' else 2)
+              if v > 0: prices[sym] = v; sources[sym] = 'coingecko'; continue
+            except Exception: pass
+            # Kaynak 3: Yahoo USD * USDTRY
+            if 'USD' in prices and sym != 'USDT':
+              vu, _ = fetch_yahoo(f'{sym}-USD')
+              if vu: prices[sym] = round(vu * prices['USD'], 2); sources[sym] = 'yahoo'
+
+          # Önceki prices.json varsa eksik kalanları koru (hiçbir varlık sıfırlanmasın)
+          try:
+            old = json.load(open('prices.json', encoding='utf-8')).get('prices', {})
+            for k, v in old.items():
+              if k not in prices and v: prices[k] = v
+          except Exception: pass
 
           out = {
             'updatedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            'prices': prices
+            'prices': prices,
+            'sources': sources
           }
           with open('prices.json', 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, indent=2)
-          print('Updated:', out)
+          print('SONUÇ:', json.dumps(out, ensure_ascii=False))
           PY
       - name: prices.json kaydet
         run: |
