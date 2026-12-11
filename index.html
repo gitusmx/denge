@@ -654,7 +654,7 @@ const THEMES={
 };
 
 /* ===== 4. GITHUB ACTIONS WORKFLOW TEMPLATE (1-CLICK COPY IN SETTINGS) ===== */
-const GH_WORKFLOW=`name: Fiyatları Güncelle
+const GH_WORKFLOW=String.raw`name: Fiyatları Güncelle
 on:
   schedule:
     - cron: '30 6 * * 1-5'   # Her iş günü 09:30 (TSİ)
