@@ -213,7 +213,7 @@ label{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
   margin-top:10px;
   box-shadow:inset 0 0 0 1px var(--ln2);
 }
-.a-head{display:flex;align-items:center;gap:11px;min-width:0}
+.a-head{display:flex;align-items:center;gap:16px;min-width:0}
 .a-ico{
   width:42px;height:42px;border-radius:13px;flex:none;
   display:block;overflow:hidden;
@@ -269,9 +269,9 @@ h3{font:700 16px/1.2 var(--f1);letter-spacing:-.03em;margin:0}
 /* Settings Drag-and-Drop Rows */
 #asset-list{position:relative}
 .row.st{
-  grid-template-columns:34px 36px 1fr 84px 36px;
-  gap:8px 10px;
-  padding:12px 12px 12px 8px;
+  grid-template-columns:34px 42px 1fr 84px 36px;
+  gap:10px 14px;
+  padding:13px 13px 13px 8px;
   transition:transform .16s ease,box-shadow .16s ease,opacity .16s ease;
   will-change:transform;
 }
@@ -445,7 +445,7 @@ textarea.in{
 .tpl-lbl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:8px}
 .tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tpl-btn{
-  display:flex;align-items:center;gap:10px;padding:11px 12px;
+  display:flex;align-items:center;gap:13px;padding:11px 12px;
   border:0;border-radius:14px;background:var(--bg);color:var(--ink);
   box-shadow:inset 0 0 0 1.5px var(--ln2);text-align:left;
   transition:transform .12s ease,box-shadow .15s ease;
@@ -488,7 +488,8 @@ details.setup-box summary::-webkit-details-marker{display:none}
   .in{font-size:17px}
   .lg{font-size:26px}
   .row{padding:14px 13px}
-  .row.st{grid-template-columns:30px 34px 1fr 78px 34px;gap:8px;padding:10px 10px 10px 6px}
+  .row.st{grid-template-columns:28px 38px 1fr 76px 34px;gap:10px 12px;padding:12px 10px 12px 6px}
+  .row.st .a-ico{width:38px;height:38px;border-radius:11px}
   .in.nm{font-size:15.5px}
   .pct .in{font-size:16px}
   .quick-adv{flex-direction:column;align-items:flex-start}
@@ -876,6 +877,23 @@ function inferCat(name,sym){
   return 'other';
 }
 
+function inferSym(name){
+  const s=String(name||'').toLocaleLowerCase('tr-TR').trim();
+  if(/zpx30|bist\s*30/.test(s))return 'ZPX30';
+  if(/afa|s&p|sp\s*500/.test(s))return 'AFA';
+  if(/aft|nasdaq/.test(s))return 'AFT';
+  if(/ojk|altın|altin|gold/.test(s))return 'OJK';
+  if(/kgm|gümüş|gumus|silver/.test(s))return 'KGM';
+  if(/bgp|ppf|para\s*piyasa/.test(s))return 'BGP';
+  if(/btc|bitcoin/.test(s))return 'BTC';
+  if(/eth|ethereum/.test(s))return 'ETH';
+  if(/sol|solana/.test(s))return 'SOL';
+  if(/usdt|tether/.test(s))return 'USDT';
+  if(/usd|dolar/.test(s))return 'USD';
+  if(/eur|euro/.test(s))return 'EUR';
+  return '';
+}
+
 function inferIcon(name,cat,sym){
   const s=(String(name||'')+' '+String(sym||'')).toLocaleLowerCase('tr-TR');
   if(/btc|bitcoin/.test(s))return 'btc';
@@ -921,12 +939,15 @@ if(!['auto','cur','post','w'].includes(S.chartTab))S.chartTab='auto';
 
 // Migrate any older saved assets cleanly without losing existing amounts
 S.a=S.a.map(x=>{
-  const cat=x.cat||inferCat(x.n,x.sym);
-  const ic=x.ic||inferIcon(x.n,cat,x.sym);
-  const pm=x.pm||(x.sym?'auto':'manual');
+  const guessed=inferSym(x.n);
+  const sym=(x.sym||guessed||'').toUpperCase().trim();
+  const cat=x.cat||inferCat(x.n,sym);
+  const ic=inferIcon(x.n,cat,sym);
+  // If user didn't explicitly switch to manual, enable auto when a known live symbol exists
+  const pm=x.pmLock?x.pm:(sym?'auto':(x.pm||'manual'));
   return{
-    n:x.n??'',ic,cat,sym:(x.sym||'').toUpperCase(),
-    pm,q:x.q??'',p:x.p??'',h:x.h??'',t:x.t??''
+    n:x.n??'',ic,cat,sym,pm,pmLock:!!x.pmLock,
+    q:x.q??'',p:x.p??'',h:x.h??'',t:x.t??''
   };
 });
 
@@ -955,7 +976,7 @@ const getTok=()=>isDark()?getPal().dark:getPal().light;
 
 function getUnitPrice(a){
   if(a.pm!=='auto')return 0;
-  const code=(a.sym||'').trim().toUpperCase();
+  const code=(a.sym||inferSym(a.n)||'').trim().toUpperCase();
   if(code&&LIVE.prices[code]>0)return LIVE.prices[code];
   return num(a.p);
 }
@@ -974,16 +995,23 @@ async function fetchLivePrices(manual=false){
     if(!res.ok)throw new Error('no-file');
     const data=await res.json();
     if(data&&data.prices&&typeof data.prices==='object'){
-      LIVE.prices=data.prices;
+      const norm={};
+      Object.entries(data.prices).forEach(([k,v])=>{norm[String(k).trim().toUpperCase()]=Number(v)});
+      LIVE.prices=norm;
       LIVE.updatedAt=data.updatedAt||null;
       LIVE.status='ok';
-      // Cache last known prices on matching assets for offline resilience
+      let matched=0;
       S.a.forEach(a=>{
-        const code=(a.sym||'').trim().toUpperCase();
-        if(code&&LIVE.prices[code]>0)a.p=String(LIVE.prices[code]).replace('.',',');
+        const code=(a.sym||inferSym(a.n)||'').trim().toUpperCase();
+        if(code&&norm[code]>0){
+          if(!a.sym)a.sym=code;
+          if(!a.pmLock)a.pm='auto';
+          a.p=String(norm[code]).replace('.',',');
+          matched++;
+        }
       });
-      sv();upd();
-      if(manual)showToast('Güncel fiyatlar yenilendi');
+      sv();render();
+      if(manual)showToast(`${matched} varlık fiyatı güncellendi`);
       return;
     }
   }catch(e){
@@ -2062,6 +2090,7 @@ function handleAction(b){
   if(d.pm!==undefined){
     const a=S.a[+d.pm];
     a.pm=a.pm==='auto'?'manual':'auto';
+    a.pmLock=true;
     sv();render();return;
   }
   if(d.a==='open-tpl'){openTplModal();return}
