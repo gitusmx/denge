@@ -1,0 +1,86 @@
+name: Fiyatları Güncelle
+on:
+  schedule:
+    - cron: '30 6 * * 1-5'   # Her iş günü 09:30 (TSİ)
+    - cron: '20 15 * * 1-5'  # Her iş günü 18:20 (TSİ)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fiyatları çek ve prices.json oluştur
+        run: |
+          python3 - << 'PY'
+          import json, urllib.request, datetime
+
+          TEFAS = ['OJK', 'BGP', 'KGM', 'AFA', 'AFT']
+          BIST = ['ZPX30']
+          prices = {}
+
+          # 1) TEFAS fon fiyatları
+          today = datetime.date.today()
+          start = (today - datetime.timedelta(days=7)).strftime('%d.%m.%Y')
+          end = today.strftime('%d.%m.%Y')
+          for code in TEFAS:
+            try:
+              req = urllib.request.Request(
+                'https://www.tefas.gov.tr/api/DB/BindHistoryInfo',
+                data=f'fontip=YAT&fonkod={code}&bastarih={start}&bittarih={end}'.encode(),
+                headers={'Content-Type':'application/x-www-form-urlencoded','User-Agent':'Mozilla/5.0','Referer':'https://www.tefas.gov.tr/TarihselVeriler.aspx'}
+              )
+              res = json.loads(urllib.request.urlopen(req, timeout=15).read().decode())
+              rows = res.get('data') or []
+              if rows:
+                prices[code] = round(float(rows[-1]['FIYAT']), 6)
+            except Exception as e:
+              print('TEFAS skip', code, e)
+
+          # 2) BIST BYF / Hisse ve Döviz (Yahoo Finance)
+          yahoo_map = {c: c + '.IS' for c in BIST}
+          yahoo_map.update({'USD': 'USDTRY=X', 'EUR': 'EURTRY=X'})
+          for k, ysym in yahoo_map.items():
+            try:
+              req = urllib.request.Request(
+                f'https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?range=5d&interval=1d',
+                headers={'User-Agent':'Mozilla/5.0'}
+              )
+              res = json.loads(urllib.request.urlopen(req, timeout=15).read().decode())
+              meta = res['chart']['result'][0]['meta']
+              prices[k] = round(float(meta['regularMarketPrice']), 4)
+            except Exception as e:
+              print('Yahoo skip', k, e)
+
+          # 3) Kripto (TRY)
+          try:
+            url = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,tether&vs_currencies=try'
+            cg = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'}), timeout=15).read().decode())
+            if 'bitcoin' in cg: prices['BTC'] = round(float(cg['bitcoin']['try']), 2)
+            if 'ethereum' in cg: prices['ETH'] = round(float(cg['ethereum']['try']), 2)
+            if 'solana' in cg: prices['SOL'] = round(float(cg['solana']['try']), 2)
+            if 'tether' in cg: prices['USDT'] = round(float(cg['tether']['try']), 4)
+          except Exception as e:
+            print('Crypto skip', e)
+
+          out = {
+            'updatedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'prices': prices
+          }
+          with open('prices.json', 'w', encoding='utf-8') as f:
+            json.dump(out, f, ensure_ascii=False, indent=2)
+          print('Updated:', out)
+          PY
+      - name: prices.json kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          git diff --cached --quiet || git commit -m "Güncel fiyatlar"
+          git push
