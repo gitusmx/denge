@@ -49,14 +49,14 @@ body{
 #app{
   max-width:1000px;
   margin:0 auto;
-  padding:16px 18px 88px;
+  padding:0 18px 88px;
 }
 button{
   font:inherit;color:inherit;cursor:pointer;
   -webkit-tap-highlight-color:transparent;
   user-select:none;-webkit-user-select:none;
 }
-button:focus-visible,input:focus-visible,textarea:focus-visible{
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
   outline:2px solid var(--focus);outline-offset:2px;
 }
 header{
@@ -93,7 +93,7 @@ header.scrolled{border-bottom-color:var(--ln2)}
 }
 .desk-nav .on,.seg .on{background:var(--ink);color:var(--bg)}
 
-/* Mobile Bottom Tab Bar (iPhone 13 ergonomics) */
+/* Mobile Bottom Tab Bar */
 .mob-nav{
   display:none;
   position:fixed;left:0;right:0;bottom:0;z-index:30;
@@ -120,24 +120,27 @@ header.scrolled{border-bottom-color:var(--ln2)}
 }
 
 /* Hero & Main Layout */
-.hero{display:grid;gap:20px;margin:24px 0 16px;align-items:end}
+.hero{display:grid;gap:20px;margin:20px 0 16px;align-items:end}
 @media(min-width:780px){
-  .hero{grid-template-columns:1.45fr 1fr;gap:28px;margin:34px 0 18px}
-  .row.sp{grid-template-columns:1.1fr 170px 1.7fr}
+  .hero{grid-template-columns:1.45fr 1fr;gap:28px;margin:30px 0 18px}
+  .row.sp{grid-template-columns:1.2fr 200px 1.6fr}
 }
 label{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
 .big{font:700 clamp(38px,9vw,84px)/1 var(--f1);letter-spacing:-.06em;overflow-wrap:anywhere}
 .big small{font-size:.38em;margin-left:.15em;color:var(--mut);letter-spacing:0}
 .sub{color:var(--mut);margin:10px 0 0;font-size:14px}.sub b{color:var(--ink)}
-.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
-.score-pill{
-  display:inline-flex;align-items:center;gap:8px;
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.score-pill,.sync-pill{
+  display:inline-flex;align-items:center;gap:7px;
   border:0;padding:7px 13px;border-radius:99px;
   background:var(--pn);box-shadow:inset 0 0 0 1.5px var(--ln);
-  font-size:13px;font-weight:600;color:var(--ink);
+  font-size:12.5px;font-weight:600;color:var(--ink);
   transition:transform .14s ease;
 }
-.score-pill:active{transform:scale(.97)}
+.score-pill:active,.sync-pill:active{transform:scale(.97)}
+.sync-pill{color:var(--mut);font-weight:500}
+.sync-pill svg{width:14px;height:14px;flex:none}
+.sync-pill.live{color:var(--ink)}
 .score-dot{width:10px;height:10px;border-radius:50%;flex:none}
 
 .ctl{
@@ -154,15 +157,13 @@ label{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
 .seg{margin-top:14px}
 .seg button{flex:1;padding:10px 6px;font-size:13px;min-height:40px}
 
-/* Alluvial SVG */
-.alw{margin:10px 0 24px;animation:wipe .9s cubic-bezier(.2,.7,.2,1) both}
-@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+/* Alluvial SVG & Mobile Donut Card */
+.alw{margin:10px 0 22px}
 .alw svg{display:block;width:100%;height:auto;overflow:visible}
 .cl{fill:var(--mut);font:600 13px var(--f2)}
 .pt{font:600 12px var(--f2)}
 .nt{fill:var(--ink);font:500 13px var(--f2)}
 
-/* Mobile Native Donut + Stacked Bars Card */
 .mchart{
   background:var(--pn);border-radius:22px;padding:16px;
   box-shadow:inset 0 0 0 1.5px var(--ln);
@@ -178,8 +179,8 @@ label{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
   font-size:12px;font-weight:600;color:var(--mut);min-height:30px;
 }
 .mchart-seg button.on{background:var(--ink);color:var(--bg)}
-.mchart-body{display:grid;grid-template-columns:148px 1fr;gap:14px;align-items:center}
-.donut-box{position:relative;width:148px;height:148px;margin:0 auto}
+.mchart-body{display:grid;grid-template-columns:144px 1fr;gap:14px;align-items:center}
+.donut-box{position:relative;width:144px;height:144px;margin:0 auto}
 .donut-box svg{width:100%;height:100%;transform:rotate(-90deg)}
 .donut-mid{
   position:absolute;inset:0;display:flex;flex-direction:column;
@@ -204,15 +205,38 @@ label{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
 .mbar-seg{height:100%;min-width:0;border-radius:4px;transition:flex .3s ease}
 .mbar-empty{font-size:11px;color:var(--mut);padding-left:9px;font-weight:500}
 
-/* Asset Rows */
+/* Asset Rows + Logos */
 .row{
   display:grid;gap:12px 18px;align-items:center;
-  padding:16px 18px;border-left:6px solid var(--c);
+  padding:15px 16px;border-left:6px solid var(--c);
   background:var(--pn);border-radius:6px 18px 18px 6px;
   margin-top:10px;
   box-shadow:inset 0 0 0 1px var(--ln2);
 }
-.nm{font:500 clamp(17px,2.4vw,21px)/1.15 var(--f1);letter-spacing:-.04em;overflow-wrap:anywhere}
+.a-head{display:flex;align-items:center;gap:11px;min-width:0}
+.a-ico{
+  width:38px;height:38px;border-radius:12px;flex:none;
+  display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c) 15%,transparent);
+  color:var(--c);
+}
+.a-ico svg{width:20px;height:20px}
+.a-titles{min-width:0}
+.nm{font:500 clamp(16px,2.3vw,20px)/1.15 var(--f1);letter-spacing:-.04em;overflow-wrap:anywhere}
+.a-sub{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.code-tag{
+  font-size:11px;font-weight:700;letter-spacing:.03em;
+  padding:1px 7px;border-radius:6px;background:var(--ln2);color:var(--ink);
+}
+.val-box{display:grid;gap:4px}
+.val-row{display:flex;align-items:baseline;gap:8px}
+.unit-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);margin-top:2px;flex-wrap:wrap}
+.unit-meta b{color:var(--ink);font-weight:600}
+.mini-in{
+  width:78px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;
+  padding:3px 7px;font:600 12.5px var(--f2);color:var(--ink);text-align:right;
+  font-variant-numeric:tabular-nums;
+}
 .res{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .pc{display:flex;gap:14px;color:var(--mut);font-size:13px;flex-wrap:wrap}
 .pc b{color:var(--ink);font-weight:600}
@@ -229,7 +253,7 @@ label{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
 
 /* Section Headers */
 .sh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
-h2{font:700 clamp(23px,5vw,36px)/1.05 var(--f1);letter-spacing:-.05em;margin:0}
+h2{font:700 clamp(23px,5vw,34px)/1.05 var(--f1);letter-spacing:-.05em;margin:0}
 h3{font:700 16px/1.2 var(--f1);letter-spacing:-.03em;margin:0}
 .rb{display:flex;gap:3px;height:42px;border-radius:8px;overflow:hidden}
 .rb b{display:grid;place-items:center;font:600 12px var(--f2);border-radius:6px;min-width:0;overflow:hidden;transition:flex .25s ease}
@@ -246,9 +270,9 @@ h3{font:700 16px/1.2 var(--f1);letter-spacing:-.03em;margin:0}
 /* Settings Drag-and-Drop Rows */
 #asset-list{position:relative}
 .row.st{
-  grid-template-columns:36px 1fr 94px 38px;
-  gap:10px;
-  padding:12px 12px 12px 10px;
+  grid-template-columns:34px 36px 1fr 84px 36px;
+  gap:8px 10px;
+  padding:12px 12px 12px 8px;
   transition:transform .16s ease,box-shadow .16s ease,opacity .16s ease;
   will-change:transform;
 }
@@ -258,40 +282,51 @@ h3{font:700 16px/1.2 var(--f1);letter-spacing:-.03em;margin:0}
   opacity:.97;
   transition:none;
 }
-.row.st.drag-over{
-  box-shadow:inset 0 0 0 2px var(--acc);
+.st-meta{
+  grid-column:2 / -1;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding-top:6px;border-top:1px dashed var(--ln2);font-size:12px;color:var(--mut);
+}
+.st-mode-btn{
+  border:0;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:600;
+  background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ln);
+}
+.st-mode-btn.auto{background:color-mix(in srgb,var(--acc) 18%,transparent);box-shadow:none}
+.st-sym{
+  width:78px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;
+  padding:4px 8px;font:600 12px var(--f2);color:var(--ink);text-transform:uppercase;
 }
 .drag-handle{
   display:flex;align-items:center;justify-content:center;
-  width:36px;height:44px;border:0;background:none;padding:0;
+  width:34px;height:44px;border:0;background:none;padding:0;
   color:var(--mut);cursor:grab;touch-action:none;
   border-radius:10px;
 }
 .drag-handle:active{cursor:grabbing;color:var(--ink);background:var(--ln2)}
 .drag-handle svg{width:18px;height:18px;pointer-events:none}
-.in.nm{font:500 clamp(16px,2.4vw,20px) var(--f1)}
-.pct{display:flex;align-items:center;gap:5px}
-.pct .in{text-align:right;font-size:17px}
+.in.nm{font:500 clamp(15px,2.2vw,19px) var(--f1)}
+.pct{display:flex;align-items:center;gap:4px}
+.pct .in{text-align:right;font-size:16px}
 .x{
-  border:0;width:38px;height:38px;border-radius:50%;background:none;
+  border:0;width:36px;height:36px;border-radius:50%;background:none;
   box-shadow:inset 0 0 0 1.5px var(--ln);color:var(--mut);
   font-size:20px;line-height:1;display:grid;place-items:center;
 }
 .x:active{background:var(--sell);color:var(--sell-ink);box-shadow:none}
 .sm{width:76px;text-align:center}
 textarea.in{
-  display:block;height:96px;resize:none;font:15px/1.4 var(--f2);
+  display:block;height:96px;resize:none;font:14px/1.4 var(--f2);
   border:2px solid var(--ln);border-radius:14px;padding:12px;
   background:var(--pn);
 }
 
-/* Theme Picker */
+/* Theme Picker & Cards */
 .card{
   background:var(--pn);border-radius:20px;padding:18px;
   box-shadow:inset 0 0 0 1.5px var(--ln);margin-top:14px;
 }
 .theme-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));
   gap:10px;margin-top:12px;
 }
 .th-btn{
@@ -353,7 +388,6 @@ textarea.in{
 .adv-cat{font-size:12px;color:var(--mut);font-weight:500}
 .adv p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
 
-/* Quick Summary Banner on Sepet */
 .quick-adv{
   margin-top:18px;padding:14px 16px;border-radius:16px;
   background:var(--pn);box-shadow:inset 0 0 0 1.5px var(--ln);
@@ -365,7 +399,7 @@ textarea.in{
   padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;min-height:36px;
 }
 
-/* Share Modal / Bottom Sheet */
+/* Modals (Share & Asset Template Picker) */
 .modal-bg{
   position:fixed;inset:0;z-index:100;
   background:rgba(6,10,24,.62);
@@ -376,7 +410,7 @@ textarea.in{
 .modal-bg.open{display:flex}
 @media(min-width:640px){.modal-bg{align-items:center}}
 .modal{
-  width:100%;max-width:460px;max-height:92dvh;overflow-y:auto;
+  width:100%;max-width:480px;max-height:88dvh;overflow-y:auto;
   background:var(--pn);color:var(--ink);
   border-radius:26px;padding:18px 18px calc(18px + var(--sab));
   box-shadow:0 24px 60px rgba(0,0,0,.38);
@@ -406,6 +440,32 @@ textarea.in{
 .modal-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .modal-acts button{justify-content:center;width:100%}
 
+/* Template Picker Grid */
+.tpl-grp{margin-top:14px}
+.tpl-grp:first-child{margin-top:4px}
+.tpl-lbl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:8px}
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tpl-btn{
+  display:flex;align-items:center;gap:10px;padding:11px 12px;
+  border:0;border-radius:14px;background:var(--bg);color:var(--ink);
+  box-shadow:inset 0 0 0 1.5px var(--ln2);text-align:left;
+  transition:transform .12s ease,box-shadow .15s ease;
+}
+.tpl-btn:active{transform:scale(.97);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.tpl-btn .a-ico{width:34px;height:34px;border-radius:10px}
+.tpl-btn b{display:block;font-size:13.5px;line-height:1.2}
+.tpl-btn small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+
+/* Collapsible Setup Details */
+details.setup-box{margin-top:14px}
+details.setup-box summary{
+  list-style:none;cursor:pointer;font-weight:600;font-size:14px;
+  display:flex;align-items:center;justify-content:space-between;padding:4px 0;
+}
+details.setup-box summary::-webkit-details-marker{display:none}
+.step-ol{margin:10px 0 12px;padding-left:18px;font-size:13.5px;color:var(--mut);display:grid;gap:6px}
+.step-ol b{color:var(--ink)}
+
 /* Toast */
 .toast{
   position:fixed;left:50%;bottom:calc(84px + var(--sab));
@@ -424,13 +484,13 @@ textarea.in{
   header{margin:0 -16px;padding:calc(10px + var(--sat)) 16px 10px}
   .desk-nav{display:none}
   .mob-nav{display:flex}
-  .hero{margin:18px 0 14px;gap:16px}
+  .hero{margin:16px 0 14px;gap:16px}
   .big{font-size:clamp(36px,11vw,54px)}
   .in{font-size:17px}
   .lg{font-size:26px}
-  .row{padding:14px 14px}
-  .row.st{grid-template-columns:34px 1fr 84px 36px;gap:8px;padding:10px 10px 10px 6px}
-  .in.nm{font-size:16px}
+  .row{padding:14px 13px}
+  .row.st{grid-template-columns:30px 34px 1fr 78px 34px;gap:8px;padding:10px 10px 10px 6px}
+  .in.nm{font-size:15.5px}
   .pct .in{font-size:16px}
   .quick-adv{flex-direction:column;align-items:flex-start}
   .quick-adv .qa-btn{width:100%;text-align:center}
@@ -461,6 +521,7 @@ textarea.in{
   </button>
 </nav>
 
+<!-- Share Modal -->
 <div class="modal-bg" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="sh-title">
   <div class="modal">
     <div class="modal-hd">
@@ -485,12 +546,78 @@ textarea.in{
   </div>
 </div>
 
+<!-- Asset Template Picker Modal -->
+<div class="modal-bg" id="tpl-modal" role="dialog" aria-modal="true" aria-labelledby="tpl-title">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 id="tpl-title">Varlık Ekle</h3>
+      <button class="x" id="tpl-close" aria-label="Kapat">×</button>
+    </div>
+    <div id="tpl-body"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const $=i=>document.getElementById(i),app=$('app');
 
-/* ===== 1. HARMONIOUS COLOR THEMES (Original Iznik intact as default) ===== */
+/* ===== 1. CRISP OFFLINE VECTOR LOGOS FOR EVERY ASSET TYPE ===== */
+const ICONS={
+  bist:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>`,
+  sp500:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/></svg>`,
+  stock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>`,
+  gold:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l2-6h8l2 6H6z"/><path d="M3 20l2-4h14l2 4H3z"/><path d="M12 3v3M7 5l1.5 2M17 5l-1.5 2"/></svg>`,
+  silver:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 20 8.5 16.5 20 7.5 20 4 8.5 12 2"/><path d="M4 8.5h16M12 2l-2.5 6.5L12 20l2.5-11.5L12 2z"/></svg>`,
+  commodity:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l6.2 6.8a8.5 8.5 0 1 1-12.4 0L12 2.7z"/></svg>`,
+  cash:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg>`,
+  fx:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.7 0-2.8.8-2.8 2s1.1 1.7 2.8 2 2.8.9 2.8 2.1-1.2 2-2.8 2c-1.1 0-2.1-.4-2.7-1.2M12 6.5v11"/></svg>`,
+  bond:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>`,
+  btc:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h5.5a3 3 0 0 1 0 6H9V6z"/><path d="M9 12h6.5a3 3 0 0 1 0 6H9v-6z"/><path d="M11 3v3M14 3v3M11 18v3M14 18v3M7 6h2M7 18h2"/></svg>`,
+  eth:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 5.5 12 12 16 18.5 12 12 2"/><polyline points="5.5 12 12 22 18.5 12"/></svg>`,
+  crypto:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>`,
+  home:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`,
+  land:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 17 9 13 15 16 21 12 21 20 3 20 3 17"/><path d="M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M12 12v3"/></svg>`,
+  other:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 13 12 18 21 13"/><polyline points="3 17 12 22 21 17"/></svg>`
+};
+
+/* ===== 2. ASSET TEMPLATE CATALOG ===== */
+const TEMPLATES=[
+  {grp:'Endeks ve Hisse',items:[
+    {n:'BIST 30',ic:'bist',cat:'equity',sym:'ZPX30',pm:'auto',sub:'ZPX30 · Otomatik'},
+    {n:'S&P 500',ic:'sp500',cat:'equity',sym:'AFA',pm:'auto',sub:'AFA · Otomatik'},
+    {n:'Nasdaq',ic:'sp500',cat:'equity',sym:'AFT',pm:'auto',sub:'AFT · Otomatik'},
+    {n:'BIST 100',ic:'bist',cat:'equity',sym:'',pm:'manual',sub:'Elle tutar'},
+    {n:'Yerli Hisse',ic:'stock',cat:'equity',sym:'',pm:'manual',sub:'THYAO, TUPRS vb.'},
+    {n:'Yabancı Hisse',ic:'stock',cat:'equity',sym:'',pm:'manual',sub:'AAPL, NVDA vb.'}
+  ]},
+  {grp:'Değerli Maden ve Emtia',items:[
+    {n:'Altın',ic:'gold',cat:'metal',sym:'OJK',pm:'auto',sub:'OJK · Otomatik'},
+    {n:'Gümüş',ic:'silver',cat:'metal',sym:'KGM',pm:'auto',sub:'KGM · Otomatik'},
+    {n:'Platin',ic:'silver',cat:'metal',sym:'',pm:'manual',sub:'Elle tutar'},
+    {n:'Petrol / Emtia',ic:'commodity',cat:'commodity',sym:'',pm:'manual',sub:'Elle tutar'}
+  ]},
+  {grp:'Nakit ve Sabit Getiri',items:[
+    {n:'Para Piyasası',ic:'cash',cat:'cash',sym:'BGP',pm:'auto',sub:'BGP · Otomatik'},
+    {n:'Mevduat / Nakit',ic:'cash',cat:'cash',sym:'',pm:'manual',sub:'Elle tutar'},
+    {n:'Dolar (USD)',ic:'fx',cat:'cash',sym:'USD',pm:'auto',sub:'USD · Otomatik'},
+    {n:'Euro (EUR)',ic:'fx',cat:'cash',sym:'EUR',pm:'auto',sub:'EUR · Otomatik'},
+    {n:'Eurobond / Tahvil',ic:'bond',cat:'bond',sym:'',pm:'manual',sub:'Elle tutar'}
+  ]},
+  {grp:'Kripto Varlıklar',items:[
+    {n:'Bitcoin',ic:'btc',cat:'crypto',sym:'BTC',pm:'auto',sub:'BTC · Otomatik'},
+    {n:'Ethereum',ic:'eth',cat:'crypto',sym:'ETH',pm:'auto',sub:'ETH · Otomatik'},
+    {n:'Solana',ic:'crypto',cat:'crypto',sym:'SOL',pm:'auto',sub:'SOL · Otomatik'},
+    {n:'Tether (USDT)',ic:'fx',cat:'cash',sym:'USDT',pm:'auto',sub:'USDT · Otomatik'}
+  ]},
+  {grp:'Gayrimenkul (Elle Değer)',items:[
+    {n:'Daire',ic:'home',cat:'realestate',sym:'',pm:'manual',sub:'Konut · Elle değer'},
+    {n:'Arsa',ic:'land',cat:'realestate',sym:'',pm:'manual',sub:'Arazi · Elle değer'},
+    {n:'Tarla / Ticari',ic:'land',cat:'realestate',sym:'',pm:'manual',sub:'Elle değer'}
+  ]}
+];
+
+/* ===== 3. HARMONIOUS COLOR THEMES (Original Iznik intact) ===== */
 const THEMES={
   iznik:{
     name:'İznik',
@@ -524,17 +651,150 @@ const THEMES={
   }
 };
 
-/* ===== 2. STATE & PERSISTENCE ===== */
+/* ===== 4. GITHUB ACTIONS WORKFLOW TEMPLATE (1-CLICK COPY IN SETTINGS) ===== */
+const GH_WORKFLOW=`name: Fiyatları Güncelle
+on:
+  schedule:
+    - cron: '30 6 * * 1-5'   # Her iş günü 09:30 (TSİ)
+    - cron: '20 15 * * 1-5'  # Her iş günü 18:20 (TSİ)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fiyatları çek ve prices.json oluştur
+        run: |
+          python3 - << 'PY'
+          import json, urllib.request, datetime
+
+          TEFAS = ['OJK', 'BGP', 'KGM', 'AFA', 'AFT']
+          BIST = ['ZPX30']
+          prices = {}
+
+          # 1) TEFAS fon fiyatları
+          today = datetime.date.today()
+          start = (today - datetime.timedelta(days=7)).strftime('%d.%m.%Y')
+          end = today.strftime('%d.%m.%Y')
+          for code in TEFAS:
+            try:
+              req = urllib.request.Request(
+                'https://www.tefas.gov.tr/api/DB/BindHistoryInfo',
+                data=f'fontip=YAT&fonkod={code}&bastarih={start}&bittarih={end}'.encode(),
+                headers={'Content-Type':'application/x-www-form-urlencoded','User-Agent':'Mozilla/5.0','Referer':'https://www.tefas.gov.tr/TarihselVeriler.aspx'}
+              )
+              res = json.loads(urllib.request.urlopen(req, timeout=15).read().decode())
+              rows = res.get('data') or []
+              if rows:
+                prices[code] = round(float(rows[-1]['FIYAT']), 6)
+            except Exception as e:
+              print('TEFAS skip', code, e)
+
+          # 2) BIST BYF / Hisse ve Döviz (Yahoo Finance)
+          yahoo_map = {c: c + '.IS' for c in BIST}
+          yahoo_map.update({'USD': 'USDTRY=X', 'EUR': 'EURTRY=X'})
+          for k, ysym in yahoo_map.items():
+            try:
+              req = urllib.request.Request(
+                f'https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?range=5d&interval=1d',
+                headers={'User-Agent':'Mozilla/5.0'}
+              )
+              res = json.loads(urllib.request.urlopen(req, timeout=15).read().decode())
+              meta = res['chart']['result'][0]['meta']
+              prices[k] = round(float(meta['regularMarketPrice']), 4)
+            except Exception as e:
+              print('Yahoo skip', k, e)
+
+          # 3) Kripto (TRY)
+          try:
+            url = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,tether&vs_currencies=try'
+            cg = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'}), timeout=15).read().decode())
+            if 'bitcoin' in cg: prices['BTC'] = round(float(cg['bitcoin']['try']), 2)
+            if 'ethereum' in cg: prices['ETH'] = round(float(cg['ethereum']['try']), 2)
+            if 'solana' in cg: prices['SOL'] = round(float(cg['solana']['try']), 2)
+            if 'tether' in cg: prices['USDT'] = round(float(cg['tether']['try']), 4)
+          except Exception as e:
+            print('Crypto skip', e)
+
+          out = {
+            'updatedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'prices': prices
+          }
+          with open('prices.json', 'w', encoding='utf-8') as f:
+            json.dump(out, f, ensure_ascii=False, indent=2)
+          print('Updated:', out)
+          PY
+      - name: prices.json kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          git diff --cached --quiet || git commit -m "Güncel fiyatlar"
+          git push
+`;
+
+/* ===== 5. STATE, CLASSIFICATION & MIGRATION ===== */
+const KW={
+  realestate:/\b(daire|arsa|ev|konut|gayrimenkul|tarla|dükkan|dukkan|ofis|villa|yazlık|yazlik|emlak|ticari)\b/i,
+  cash:/\b(mevduat|nakit|cash|ppf|para\s*piyasa|likit|repo|vadesiz|vadeli|tl|try|usd|dolar|eur|euro|döviz|doviz|usdt|usdc|tether|bgp)\b/i,
+  metal:/\b(altın|altin|gold|gümüş|gumus|silver|platin|xau|xag|gram|çeyrek|ceyrek|ojk|kgm)\b/i,
+  commodity:/\b(emtia|petrol|brent|doğalgaz|bakır|buğday|enerji)\b/i,
+  crypto:/\b(kripto|crypto|btc|bitcoin|eth|ethereum|sol|solana|coin|altcoin|bnb|avax|xrp)\b/i,
+  bond:/\b(tahvil|bono|eurobond|kira\s*sertifika|sukuk|sabit\s*getiri|bond|hazine)\b/i,
+  equity:/\b(bist|hisse|s&p|sp500|nasdaq|qqq|voo|vti|etf|borsa|fon|yabancı|yabanci|abd|teknoloji|endeks|temettü|temettu|stock|equity|zpx30|afa|aft)\b/i
+};
+
+function inferCat(name,sym){
+  const s=(String(name||'')+' '+String(sym||'')).toLocaleLowerCase('tr-TR');
+  if(KW.realestate.test(s))return 'realestate';
+  if(KW.cash.test(s))return 'cash';
+  if(KW.metal.test(s))return 'metal';
+  if(KW.commodity.test(s))return 'commodity';
+  if(KW.crypto.test(s))return 'crypto';
+  if(KW.bond.test(s))return 'bond';
+  if(KW.equity.test(s))return 'equity';
+  return 'other';
+}
+
+function inferIcon(name,cat,sym){
+  const s=(String(name||'')+' '+String(sym||'')).toLocaleLowerCase('tr-TR');
+  if(/btc|bitcoin/.test(s))return 'btc';
+  if(/eth|ethereum/.test(s))return 'eth';
+  if(/altın|altin|gold|ojk/.test(s))return 'gold';
+  if(/gümüş|gumus|silver|platin|kgm/.test(s))return 'silver';
+  if(/daire|ev|konut|villa/.test(s))return 'home';
+  if(/arsa|tarla|arazi|emlak|ticari/.test(s))return 'land';
+  if(/s&p|sp500|nasdaq|abd|yabancı|afa|aft/.test(s))return 'sp500';
+  if(/bist|zpx30/.test(s))return 'bist';
+  if(/usd|dolar|eur|euro|döviz|usdt/.test(s))return 'fx';
+  if(cat==='cash')return 'cash';
+  if(cat==='bond')return 'bond';
+  if(cat==='crypto')return 'crypto';
+  if(cat==='commodity')return 'commodity';
+  if(cat==='equity')return 'stock';
+  if(cat==='realestate')return 'home';
+  return 'other';
+}
+
 const DEF=()=>({
   cur:'₺',cash:'',mode:'buy',view:'sepet',
   theme:'iznik',scheme:'system',advSeed:0,chartTab:'auto',
   a:[
-    {n:'BIST 100',h:'',t:'35'},
-    {n:'S&P 500',h:'',t:'30'},
-    {n:'Altın',h:'',t:'20'},
-    {n:'Mevduat',h:'',t:'15'}
+    {n:'BIST 30',ic:'bist',cat:'equity',sym:'ZPX30',pm:'auto',q:'',p:'',h:'',t:'15'},
+    {n:'S&P 500',ic:'sp500',cat:'equity',sym:'AFA',pm:'auto',q:'',p:'',h:'',t:'15'},
+    {n:'Altın',ic:'gold',cat:'metal',sym:'OJK',pm:'auto',q:'',p:'',h:'',t:'35'},
+    {n:'Gümüş',ic:'silver',cat:'metal',sym:'KGM',pm:'auto',q:'',p:'',h:'',t:'15'},
+    {n:'Para Piyasası',ic:'cash',cat:'cash',sym:'BGP',pm:'auto',q:'',p:'',h:'',t:'20'}
   ]
 });
+
 let S;
 try{S=JSON.parse(localStorage.getItem('denge.v1'))}catch(e){}
 if(!S||!Array.isArray(S.a))S=DEF();
@@ -544,10 +804,24 @@ if(!['sepet','analiz','ayar'].includes(S.view))S.view='sepet';
 if(typeof S.advSeed!=='number')S.advSeed=0;
 if(!['auto','cur','post','w'].includes(S.chartTab))S.chartTab='auto';
 
+// Migrate any older saved assets cleanly without losing existing amounts
+S.a=S.a.map(x=>{
+  const cat=x.cat||inferCat(x.n,x.sym);
+  const ic=x.ic||inferIcon(x.n,cat,x.sym);
+  const pm=x.pm||(x.sym?'auto':'manual');
+  return{
+    n:x.n??'',ic,cat,sym:(x.sym||'').toUpperCase(),
+    pm,q:x.q??'',p:x.p??'',h:x.h??'',t:x.t??''
+  };
+});
+
+// Live prices cache (fetched from ./prices.json when hosted on GitHub Pages)
+let LIVE={prices:{},updatedAt:null,status:'idle'};
+
 const sv=()=>{try{localStorage.setItem('denge.v1',JSON.stringify(S))}catch(e){}};
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>{
-  let s=String(v).trim().replace(/\s/g,'');
+  let s=String(v??'').trim().replace(/\s/g,'');
   if(!s)return 0;
   if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
   else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
@@ -556,12 +830,53 @@ const num=v=>{
 };
 const f0=n=>Math.round(n).toLocaleString('tr-TR');
 const f1=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fPrice=n=>n>=100?n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}):n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:4});
 
 const prefersDark=()=>window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
 const isDark=()=>S.scheme==='dark'||(S.scheme==='system'&&prefersDark());
 const getPal=()=>THEMES[S.theme]||THEMES.iznik;
 const getCols=()=>getPal().C;
 const getTok=()=>isDark()?getPal().dark:getPal().light;
+
+function getUnitPrice(a){
+  if(a.pm!=='auto')return 0;
+  const code=(a.sym||'').trim().toUpperCase();
+  if(code&&LIVE.prices[code]>0)return LIVE.prices[code];
+  return num(a.p);
+}
+function getHeldValue(a){
+  if(a.pm==='auto'){
+    const up=getUnitPrice(a),qty=num(a.q);
+    if(qty>0&&up>0)return qty*up;
+    return num(a.h);
+  }
+  return num(a.h);
+}
+
+async function fetchLivePrices(manual=false){
+  try{
+    const res=await fetch('./prices.json?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok)throw new Error('no-file');
+    const data=await res.json();
+    if(data&&data.prices&&typeof data.prices==='object'){
+      LIVE.prices=data.prices;
+      LIVE.updatedAt=data.updatedAt||null;
+      LIVE.status='ok';
+      // Cache last known prices on matching assets for offline resilience
+      S.a.forEach(a=>{
+        const code=(a.sym||'').trim().toUpperCase();
+        if(code&&LIVE.prices[code]>0)a.p=String(LIVE.prices[code]).replace('.',',');
+      });
+      sv();upd();
+      if(manual)showToast('Güncel fiyatlar yenilendi');
+      return;
+    }
+  }catch(e){
+    LIVE.status='none';
+    if(manual)showToast('prices.json bulunamadı — Ayarlar’dan kurulum yapabilirsin');
+  }
+  upd();
+}
 
 function applyTheme(){
   const t=getTok(),r=document.documentElement.style;
@@ -576,7 +891,6 @@ function applyTheme(){
   const mt=$('meta-theme');if(mt)mt.setAttribute('content',t.bg);
 }
 
-/* Generate crisp 180x180 PNG apple-touch-icon on canvas so PWA home screen icon always works offline */
 function genTouchIcon(){
   try{
     const cv=document.createElement('canvas');cv.width=180;cv.height=180;
@@ -590,9 +904,9 @@ function genTouchIcon(){
   }catch(e){}
 }
 
-/* ===== 3. REBALANCE CALCULATION ===== */
+/* ===== 6. REBALANCE CALCULATION ===== */
 function calc(){
-  const A=S.a,n=A.length,held=A.map(x=>num(x.h)),tot=held.reduce((a,b)=>a+b,0),cash=num(S.cash);
+  const A=S.a,n=A.length,held=A.map(getHeldValue),tot=held.reduce((a,b)=>a+b,0),cash=num(S.cash);
   const ts=A.map(x=>num(x.t)),tSum=ts.reduce((a,b)=>a+b,0),ss=tSum||1,w=ts.map(x=>x/ss),T=tot+cash;
   let fin;
   if(S.mode==='full')fin=w.map(x=>x*T);
@@ -616,49 +930,38 @@ function calc(){
   };
 }
 
-/* ===== 4. ASSET CLASSIFICATION & 0-100 PORTFOLIO HEALTH SCORE ===== */
-const KW={
-  cash:/\b(mevduat|nakit|cash|ppf|para\s*piyasa|likit|repo|vadesiz|vadeli|tl|try|usd|dolar|eur|euro|döviz|doviz|usdt|usdc|tether|fonu?\s*likit)\b/i,
-  metal:/\b(altın|altin|gold|gümüş|gumus|silver|platin|xau|xag|gram|çeyrek|ceyrek|emtia)\b/i,
-  equity:/\b(bist|hisse|s&p|sp500|nasdaq|qqq|voo|vti|etf|borsa|fon|yabancı|yabanci|abd|teknoloji|endeks|temettü|temettu|stock|equity|xu100|xu030)\b/i,
-  bond:/\b(tahvil|bono|eurobond|kira\s*sertifika|sukuk|sabit\s*getiri|bond|hazine)\b/i,
-  crypto:/\b(kripto|crypto|btc|bitcoin|eth|ethereum|sol|solana|coin|altcoin|bnb|avax|xrp)\b/i
-};
-
-function classifyAsset(name){
-  const s=String(name||'').toLocaleLowerCase('tr-TR');
-  if(KW.cash.test(s))return 'cash';
-  if(KW.metal.test(s))return 'metal';
-  if(KW.crypto.test(s))return 'crypto';
-  if(KW.bond.test(s))return 'bond';
-  if(KW.equity.test(s))return 'equity';
-  return 'other';
-}
-
+/* ===== 7. REVISED 0-100 PORTFOLIO HEALTH SCORE (Covers Real Estate, Crypto, Metals, Equity, Cash) ===== */
 function scoreFromWeights(weights,targetW,totVal,pendingCash,assets){
+  const emptyCls={cash:0,metal:0,commodity:0,equity:0,bond:0,crypto:0,realestate:0,other:0};
   if(totVal<=0){
-    return{total:0,drift:0,conc:0,cash:0,div:0,grade:'Veri Bekleniyor',color:'var(--mut)',maxShare:0,top2Share:0,liqRatio:0,neff:0,activeCount:0,classes:{cash:0,metal:0,equity:0,bond:0,crypto:0,other:0},classCount:0};
+    return{total:0,drift:0,conc:0,cash:0,div:0,grade:'Veri Bekleniyor',color:'var(--mut)',maxShare:0,top2Share:0,liqRatio:0,neff:0,activeCount:0,classes:emptyCls,classCount:0};
   }
   const n=weights.length;
+  const classes={...emptyCls};
+  assets.forEach((a,i)=>{
+    const k=a.cat||inferCat(a.n,a.sym);
+    classes[k]=(classes[k]||0)+(weights[i]||0);
+  });
+
   // 1. Hedef Sapması (0-35)
-  const overlap=weights.reduce((s,p,i)=>s+Math.min(p,targetW[i]||0),0); // 0..1
+  const overlap=weights.reduce((s,p,i)=>s+Math.min(p,targetW[i]||0),0);
   const drift=Math.round(Math.pow(Math.max(0,Math.min(1,overlap)),1.35)*35);
 
   // 2. Varlık Yoğunlaşması (0-25)
+  // Real estate naturally occupies a larger chunk; apply slight nuance while still flagging over-concentration
   const sorted=[...weights].sort((a,b)=>b-a);
   const maxShare=sorted[0]||0;
   const top2Share=(sorted[0]||0)+(sorted[1]||0);
+  const capThresh=classes.realestate>0.4?0.42:0.35;
   let conc=25;
-  if(maxShare>0.35){
-    conc=Math.max(2,Math.round(25-Math.pow((maxShare-0.35)/0.65,0.92)*23));
+  if(maxShare>capThresh){
+    conc=Math.max(2,Math.round(25-Math.pow((maxShare-capThresh)/(1-capThresh),0.92)*23));
   }
-  if(n>=4&&top2Share>0.82){
-    conc=Math.max(2,conc-Math.round((top2Share-0.82)*20));
+  if(n>=4&&top2Share>0.84){
+    conc=Math.max(2,conc-Math.round((top2Share-0.84)*18));
   }
 
   // 3. Nakit Oranı (0-20)
-  const classes={cash:0,metal:0,equity:0,bond:0,crypto:0,other:0};
-  assets.forEach((a,i)=>{classes[classifyAsset(a.n)]+=weights[i]||0});
   const cashVal=classes.cash*totVal+pendingCash;
   const liqRatio=cashVal/(totVal+pendingCash);
   let cashScore;
@@ -666,15 +969,17 @@ function scoreFromWeights(weights,targetW,totVal,pendingCash,assets){
   else if(liqRatio<0.10)cashScore=Math.round(6+(liqRatio/0.10)*14);
   else if(liqRatio<=0.45)cashScore=Math.round(20-((liqRatio-0.25)/0.20)*7);
   else cashScore=Math.max(4,Math.round(13-((liqRatio-0.45)/0.55)*9));
+  // If real estate is >60% and cash <8%, penalize slightly for illiquidity stress
+  if(classes.realestate>0.60&&liqRatio<0.08)cashScore=Math.max(3,cashScore-3);
 
   // 4. Çeşitlendirme (0-20)
   const hhi=weights.reduce((s,p)=>s+p*p,0);
   const neff=hhi>0?1/hhi:0;
   const activeCount=weights.filter(p=>p>=0.01).length;
   const classCount=Object.values(classes).filter(v=>v>=0.05).length;
-  let divScore=Math.round(Math.min(1,Math.max(0,(neff-1)/3.5))*15)+Math.min(5,classCount*2-1);
+  let divScore=Math.round(Math.min(1,Math.max(0,(neff-1)/3.5))*14)+Math.min(6,classCount*2-1);
   if(activeCount<=1)divScore=Math.min(divScore,4);
-  if(activeCount>10)divScore=Math.max(8,divScore-2);
+  if(activeCount>11)divScore=Math.max(8,divScore-2);
   divScore=Math.max(0,Math.min(20,divScore));
 
   const total=Math.max(0,Math.min(100,drift+conc+cashScore+divScore));
@@ -693,17 +998,17 @@ function calcScores(c){
   return{now,after};
 }
 
-/* ===== 5. RICH OFFLINE PORTFOLIO RECOMMENDATION ENGINE (160+ TURKISH INSIGHTS) ===== */
+/* ===== 8. EXPANDED OFFLINE RECOMMENDATION ENGINE (210+ TURKISH SENTENCES) ===== */
 const ADV_BANK={
   empty:[
-    'Sepetin şu an boş görünüyor; mevcut tutarlarını girerek hedeflerinle arandaki farkı saniyeler içinde görebilirsin.',
-    'Başlamak için her varlığın eldeki güncel değerini yaz. Denge, hangi varlığa ne kadar ekleme yapman gerektiğini otomatik hesaplar.',
-    'Portföy sağlığı puanını görmek için en az bir varlığa tutar gir; eklenecek yeni nakdin varsa sağ üstteki kutuya ekleyebilirsin.',
-    'Henüz bakiye girilmedi. Mevcut yatırımlarını girdiğinde hem 0–100 arası denge puanın hem de kişiselleştirilmiş önerilerin oluşacak.',
-    'Sıfırdan portföy kuruyorsan eldeki tutarları boş bırakıp sadece "Eklenecek yeni nakit" kısmına bütçeni yazarak ilk dağılımı planlayabilirsin.',
-    'Hedef yüzdelerin hazır ama portföy tutarları boş. Rakamları girdiğin anda sepetin hangi yöne kaydığını net biçimde göreceksin.',
-    'Düzenli aylık alım yapıyorsan eldeki mevcut tutarları bir kez girmen yeterli; cihazın bu verileri yerel olarak saklar.',
-    'Başlangıç için küçük bir ipucu: Ayarlar sekmesinden kendi varlıklarını ekleyip sürükleyerek istediğin sıraya dizebilirsin.'
+    'Sepetin şu an boş görünüyor; mevcut adetlerini veya tutarlarını girerek hedeflerinle arandaki farkı saniyeler içinde görebilirsin.',
+    'Başlamak için her varlığın eldeki değerini (otomatik varlıklarda adetini, arsa/daire gibi varlıklarda tutarını) yaz.',
+    'Portföy sağlığı puanını görmek için en az bir varlığa veri gir; eklenecek yeni nakdin varsa sağ üstteki kutuya ekleyebilirsin.',
+    'Henüz bakiye girilmedi. Mevcut yatırımlarını girdiğinde 0–100 arası denge puanın ve varlık sınıflarına özel önerilerin oluşacak.',
+    'Sıfırdan portföy kuruyorsan sadece "Eklenecek yeni nakit" kısmına bütçeni yazarak ilk dağılım planını anında çıkarabilirsin.',
+    'Hedef yüzdelerin hazır ama portföy verileri boş. Rakamları girdiğin anda sepetin hangi yöne kaydığını net biçimde göreceksin.',
+    'Ayarlar’daki "+ Varlık ekle" menüsünden Bitcoin, Ethereum, Arsa, Daire, Döviz veya hisse şablonlarını tek dokunuşla ekleyebilirsin.',
+    'Otomatik fiyatlı varlıklarda (Altın, Gümüş, BIST 30, S&P 500, Para Piyasası) sadece elindeki pay adedini girmen yeterli; değer otomatik hesaplanır.'
   ],
   perfect:[
     'Portföyün hedeflerinle %{ob} oranında örtüşüyor; disiplinli dağılımın tam karşılığını alıyorsun.',
@@ -723,7 +1028,7 @@ const ADV_BANK={
     '%{ob} uyum oranı oldukça iyi; sadece {over} hedefin %{overGap} puan üzerine çıkmış, yeni nakitle kolayca toparlanır.',
     'Ufak bir dengeleme zamanı yaklaşıyor. Satış yapmadan sadece yeni alımlarla {under} payını hedefe çekmek çok pratik olur.',
     'Sepet genel olarak formunda, ancak {over} biraz öne geçmiş. Yeni eklemelerde bu varlığı pas geçip geride kalanlara odaklanabilirsin.',
-    'Sapma henüz düşük seviyede (%{drift} puan). Vergi veya komisyon doğuracak satışlar yerine kademeli alımla dengelemek daha verimli.',
+    'Sapma henüz düşük seviyede (%{drift} puan). Stopaj veya komisyon doğuracak satışlar yerine kademeli alımla dengelemek daha verimli.',
     'Planından çok uzaklaşmamışsın; ufak bir nakit eklemesiyle hedef uyumunu %{oa} üzerine taşıman mümkün.',
     'Piyasa hareketleri {over} ağırlığını biraz büyütmüş. Bu doğal bir süreç; düzenli eklemelerle kolayca hizalanır.',
     'Küçük sapmaları hemen sıfırlamak şart değil, ancak {under} hedefin %{underGap} puan gerisinde kaldığı için takipte tutmanda fayda var.',
@@ -735,7 +1040,7 @@ const ADV_BANK={
     'Orta düzeyde bir sapma var (%{drift} puan). Yeni nakit ekleme imkânın varsa "Sadece alım" moduyla açığı kapatmaya başlayabilirsin.',
     'Portföyün başlangıçtaki hedeflerinden belirgin şekilde kaymış; özellikle {over} tarafındaki büyüme genel dengeyi bozuyor.',
     'Şu anki dağılım, hedeflediğin dağılımdan farklı bir risk taşıyor. Dengeleme yapılmazsa piyasa dönüşlerinde beklenmedik dalgalanma görebilirsin.',
-    'Eğer yakın zamanda ek nakit girmeyeceksen "Al ve sat" modunu inceleyip {over} kaleminden kâr realizasyonu yapmayı değerlendirebilirsin.',
+    'Yakın zamanda ek nakit girmeyeceksen "Al ve sat" modunu inceleyip {over} kaleminden kâr realizasyonu yapmayı değerlendirebilirsin.',
     'Sepetin %{ob} oranında hedefle örtüşüyor; bu bant genellikle periyodik rebalancing (dengeleme) sinyali olarak kabul edilir.',
     '{under} tarafı hedefin gerisinde kalmış. Kademeli alımlarla bu açığı kapatmak uzun vadeli getiri-risk dengesini iyileştirir.',
     'Kazanan varlığın ({over}) portföyü tek tarafa çekmesine izin vermek riski sessizce artırır; kontrollü dengeleme zamanı.',
@@ -744,7 +1049,7 @@ const ADV_BANK={
   severe_drift:[
     'Dikkat: hedef uyumun %{ob} seviyesinde. Mevcut portföyün ile hedef planın arasında ciddi bir kopuş oluşmuş.',
     '{over} hedefin tam %{overGap} puan üzerine taşmış durumda; sepetin fiilen başka bir stratejiye dönüşmüş.',
-    'Sapma oranı yüksek (%{drift} puan). Sadece küçük alımlarla dengeyi kurmak uzun sürebilir; "Al ve sat" seçeneğini ciddi şekilde değerlendir.',
+    'Sapma oranı yüksek (%{drift} puan). Sadece küçük alımlarla dengeyi kurmak uzun sürebilir; "Al ve sat" seçeneğini değerlendir.',
     'Mevcut dağılım belirlediğin hedeflerden çok uzakta. Ya hedeflerini yeni görüşüne göre güncelle ya da güçlü bir dengeleme adımı at.',
     'Portföyde belirgin bir ağırlık kayması var: {under} hedefinin %{underGap} puan altında kalmış, bu da çeşitlendirme faydasını zayıflatıyor.',
     'Yüksek sapma dönemleri, disiplinli yatırımcının kazanan varlıktan kâr alıp ucuz kalan varlığa aktardığı kritik anlardır.',
@@ -761,168 +1066,144 @@ const ADV_BANK={
     'Yoğunlaşma puanın düşük çünkü {top} tek başına portföyün kaderini belirliyor. Yeni nakdi tamamen diğer varlıklara yönlendir.',
     '%{topPct} tekil ağırlık yüksek volatilite demektir. {top} dışındaki varlıkları büyütmek portföyün psikolojik taşınabilirliğini artırır.',
     'Tek varlık bağımlılığı ({top}) yüksek. Kârda olduğun dönemlerde küçük dilimler halinde diğer kalemlere aktarım yapmak riski yumuşatır.',
-    'Portföyün şu an bir sepetten çok tek varlık pozisyonuna benziyor ({top}: %{topPct}). Dengeyi yaymak seni sürprizlere karşı korur.',
-    '{top} payını %35–40 bandının altına çekmeyi hedeflemek, uzun vadede daha pürüzsüz bir getiri eğrisi sağlar.',
-    'Aşırı yoğunlaşma hem fırsat hem tuzaktır: kazandırırken hızlı büyütür ama ters rüzgârda toparlanma süresini ciddi biçimde uzatır.'
+    'Portföyün şu an bir sepetten çok tek varlık pozisyonuna benziyor ({top}: %{topPct}). Dengeyi yaymak seni sürprizlere karşı korur.'
   ],
   conc_mod:[
     '{top} portföyünün %{topPct} payına sahip; yönetilebilir bir seviye ama tekil ağırlığın %45 üzerine çıkmasına izin vermemek iyi olur.',
     'En büyük pozisyonun olan {top} (%{topPct}) makul sınırın biraz üzerinde. Yeni alımlarda diğer varlıkları öne çıkarmak dengeyi korur.',
     '{top} portföyün lokomotifi konumunda (%{topPct}); bu ağırlığı koruyup daha fazla büyümesini yeni nakitle dengeleyebilirsin.',
     'Yoğunlaşma riski orta düzeyde: {top} tek başına %{topPct} ağırlığa ulaştığı için portföy hareketlerinin yönünü büyük ölçüde o belirliyor.',
-    'Tek bir varlığın %35–40 bandını aşması portföy dalgalanmasını artırır. {top} tarafında ek alım yerine izleme modu daha dengeli olur.',
     '{top} ağırlığı biraz baskınlaşmış; diğer kalemlere yapılacak düzenli katkılarla bu payı doğal yoldan yumuşatabilirsin.',
-    'Portföyünün ana omurgası {top} (%{topPct}), ancak tek bir bacağa fazla yük binmemesi için ikinci ve üçüncü varlıkları güçlendir.',
-    'Yoğunlaşma puanından tam not almak için hiçbir tekil varlığın %35’i aşmaması genellikle en rahat denge bölgesidir.'
+    'Yoğunlaşma puanından tam not almak için hiçbir tekil finansal varlığın %35’i aşmaması genellikle en rahat denge bölgesidir.'
   ],
   top2_heavy:[
     'İlk iki varlığın ({top} ve {top2}) toplam portföyün %{top2Pct} kısmını kaplıyor; diğer varlıklar sembolik seviyede kalmış.',
     'Portföyünde {activeN} varlık var ama ağırlığın %{top2Pct} kadarı sadece iki kalemde toplanmış. Alt sıradaki varlıkları büyütmeyi düşünebilirsin.',
     '{top} + {top2} ikilisi portföyün neredeyse tamamını sürüklüyor (%{top2Pct}). Diğer kalemlerin anlamlı katkı vermesi için paylarını artırmalısın.',
     'Kağıt üzerinde çok varlıklı görünse de fiiliyatta iki varlıklı bir dağılım (%{top2Pct}) oluşmuş; üçüncü bir dengeleyici sütun eklemek faydalı olur.',
-    'İlk iki kalemin toplam ağırlığı %80 sınırını geçmiş. Küçük pozisyonlar toplam performansa neredeyse etki edemeyecek kadar ince kalmış.',
-    'İki ana varlığa (%{top2Pct}) yaslanan yapı, o iki kalem aynı anda düştüğünde savunmasız kalabilir; orta sıradaki varlıkları destekle.',
-    'Dağılım tepede birikmiş durumda ({top} ve {top2}: %{top2Pct}). Yeni nakdi alt sıralara dağıtarak portföy tabanını genişletebilirsin.',
     'İki dev pozisyonun yanında çok küçük kalan varlıklar yönetim karmaşası yaratır; ya onları anlamlı ağırlığa çıkar ya da sadeleştir.'
   ],
   cash_zero:[
     'Portföyünde hiç nakit/likit tampon görünmüyor (%{liqPct}). Ani piyasa düşüşlerinde alım fırsatı yakalamak için %10–15 likit pay bırakmak çok işe yarar.',
     'Nakit oranın neredeyse sıfır. Tamamen yatırımda kalmak yükselişte harika olsa da acil nakit ihtiyacında zararına satış riski doğurur.',
-    'Sepette mevduat, para piyasası fonu veya nakit benzeri likit bir kalem tespit edilmedi; ufak bir nakit yastığı portföy konforunu ciddi artırır.',
-    'Sıfır nakit tamponuyla ilerliyorsun. Piyasada sert düzeltme yaşandığında "keşke kenarda nakit olsaydı" dememek için likit bir kalem ekleyebilirsin.',
-    'Nakit puanın şu an düşük çünkü tüm ağırlık riskli veya likit olmayan varlıklarda. %10 civarı bir para piyasası/mevduat payı dengeyi güçlendirir.',
+    'Sepette para piyasası, mevduat veya döviz gibi likit bir kalem görünmüyor; ufak bir nakit yastığı portföy konforunu ciddi artırır.',
+    'Sıfır nakit tamponuyla ilerliyorsun. Sert düzeltmelerde "keşke kenarda nakit olsaydı" dememek için %10–15 likit bir kalem ekleyebilirsin.',
     'Eğer acil durum fonunu bu portföyün dışında ayrı tutuyorsan sorun yok; ama tüm birikimin buradaysa mutlaka likit bir tampon oluştur.',
-    'Tam yatırım (%100 invested) stratejisi yüksek disiplin ister; beklenmedik harcamalarda hisseleri bozmamak için küçük bir likit alan açabilirsin.',
-    'Kenarda bekleyen nakit sadece getiri kaybı değil, aynı zamanda düşüşlerde psikolojik sigortadır. Sepete %10–15 likit pay eklemeyi düşün.',
-    'Likit oranın %{liqPct} seviyesinde. Yeni ekleyeceğin tutarların küçük bir kısmını mevduat veya para piyasasında tutmak esneklik kazandırır.',
-    'Hiç nakit payı olmaması nakit skorunu aşağı çekiyor; portföyüne "Mevduat" veya "PPF" gibi likit bir kalem tanımlayarak dengeyi iyileştirebilirsin.'
+    'Kenarda bekleyen nakit sadece getiri kaybı değil, aynı zamanda düşüşlerde psikolojik sigortadır. Sepete Para Piyasası veya Mevduat payı ekle.'
   ],
   cash_low:[
     'Nakit oranın %{liqPct} ile biraz ince kalmış. %10–20 bandına yaklaşmak hem fırsat alımları hem acil durumlar için daha rahat bir alan sunar.',
     'Likit tamponun mevcut (%{liqPct}) ama küçük; sert piyasa dalgalanmalarında hızlı ekleme yapabilmek için bu payı biraz güçlendirebilirsin.',
     '%{liqPct} nakit oranı idare eder bir başlangıç, fakat ideal tampon bölgesinin (%10–25) hemen altında duruyor.',
-    'Likit varlık payın düşük seviyede. Bir sonraki nakit girişinin küçük bir bölümünü likit tarafta bırakmak puanını yukarı çeker.',
-    'Portföyün ağırlıklı olarak yatırımda (%{liqPct} nakit); agresif büyüme hedefliyorsan makul ama düşüşlerde manevra alanın sınırlı kalır.',
-    'Nakit yastığını birkaç puan artırmak, piyasadaki ani indirimleri borçlanmadan veya diğer varlıkları satmadan değerlendirmeni sağlar.',
-    '%{liqPct} likidite fena değil ancak volatil dönemlerde %12–15 bandı yatırımcı psikolojisini çok daha iyi korur.',
-    'Likit tarafın biraz zayıf kalmış; hedef dağılımda nakit/mevduat oranını %10 üzerine taşımak genel denge skorunu yükseltir.'
+    'Likit varlık payın düşük seviyede. Bir sonraki nakit girişinin küçük bir bölümünü Para Piyasası tarafında bırakmak puanını yukarı çeker.',
+    '%{liqPct} likidite fena değil ancak volatil dönemlerde %12–15 bandı yatırımcı psikolojisini çok daha iyi korur.'
   ],
   cash_optimal:[
     'Nakit oranın %{liqPct} ile tam ideal tampon bandında (%10–25); hem enflasyona ezilmiyorsun hem de düşüşlerde alım gücün hazır.',
     'Likidite dengen mükemmel (%{liqPct}). Acil durumlarda zararına satış yapmadan portföyünü yönetebilecek konfora sahipsin.',
     '%{liqPct} nakit/likit payı portföy sağlığı açısından altın oran bölgesinde; bu disiplini korumaya çalış.',
-    'Hem getiri odaklı varlıkların çalışıyor hem de %{liqPct} likit yastığın seni koruyor. Çok sağlıklı bir nakit yönetimi.',
     'Nakit skorundan tam puan alıyorsun: %{liqPct} seviyesi piyasa fırsatlarını değerlendirmek için ne çok az ne de atıl kalacak kadar fazla.',
-    'Likit oranın dengeli duruyor. Bu tampon sayesinde piyasa düştüğünde panik yerine planlı ekleme yapma şansın yüksek.',
-    'Portföyündeki %{liqPct} nakit payı, riskli varlıklardaki dalgalanmayı yumuşatan güçlü bir amortisör görevi görüyor.',
-    'Nakit yönetiminde doğru noktadasın; bu bandı (%10–25) koruduğun sürece portföyün esnekliğini kaybetmez.'
+    'Portföyündeki %{liqPct} nakit payı, riskli varlıklardaki dalgalanmayı yumuşatan güçlü bir amortisör görevi görüyor.'
   ],
   cash_high:[
-    'Nakit/likit oranın %{liqPct} ile oldukça yüksek. Kısa vadeli bir harcama planın yoksa bu kadar yüksek nakit uzun vadede enflasyon karşısında alım gücü kaybettirebilir.',
-    'Portföyünün %{liqPct} kadarı nakit/mevduat tarafında bekliyor. Kademeli olarak (örneğin 3–4 parçada) riskli ve koruyucu varlıklara dağıtmayı düşünebilirsin.',
-    'Yüksek likidite (%{liqPct}) güvenli hissettirir ama büyüme potansiyelini frenler. Hedefin uzun vadeli birikimse bu oranı %20–25 bandına çekmek daha verimli olur.',
-    'Sepetin fazla defansif kalmış (%{liqPct} nakit). Piyasaya tek seferde girmekten çekiniyorsan haftalık veya aylık düzenli alımlarla nakdi eritebilirsin.',
-    'Nakit skorunu düşüren şey atıl kalan yüksek likidite (%{liqPct}). Paranın çalışması için hedeflediğin yatırım araçlarına yönlendirme zamanı.',
-    'Yakın zamanda ev, araba veya büyük bir ödeme planın varsa %{liqPct} nakit mantıklıdır; değilse reel getiri için ağırlığı azaltmalısın.',
-    'Büyük nakit yastığı (%{liqPct}) düşüşlerde huzur verir ama yükseliş dönemlerinde portföyün geride kalmasına neden olur.',
-    'Likit oranın %35 sınırını aşmış. En geride kalan yatırım varlığın olan {under} tarafına kademeli aktarım yaparak dengeyi kurabilirsin.',
-    'Atıl nakit oranı yükselmiş (%{liqPct}). Faiz getirisi tek başına uzun vadeli servet büyümesinde hisse ve altın gibi varlıkların gerisinde kalabilir.',
-    'Portföyde fazla nakit birikmiş; bunu tek hamlede değil, zamana yayarak {under} ve diğer hedef kalemlere dağıtmak riski düşürür.'
+    'Nakit/likit oranın %{liqPct} ile oldukça yüksek. Kısa vadeli bir harcama planın yoksa bu kadar yüksek nakit uzun vadede reel getiri kaybettirebilir.',
+    'Portföyünün %{liqPct} kadarı nakit/para piyasası tarafında bekliyor. Kademeli olarak (3–4 parçada) büyüme veya emtia varlıklarına dağıtabilirsin.',
+    'Yüksek likidite (%{liqPct}) güvenli hissettirir ama büyüme potansiyelini frenler. Uzun vadeli birikimde bu oranı %20–25 bandına çekmek daha verimli.',
+    'Yakın zamanda büyük bir ödeme planın varsa %{liqPct} nakit mantıklıdır; değilse enflasyon üstü büyüme için ağırlığı azaltmalısın.',
+    'Likit oranın %35 sınırını aşmış. En geride kalan yatırım varlığın olan {under} tarafına kademeli aktarım yaparak dengeyi kurabilirsin.'
+  ],
+  re_heavy:[
+    'Gayrimenkul (Daire/Arsa) ağırlığın %{rePct} seviyesinde. Taşınmazlar uzun vadede güçlü enflasyon kalkanıdır ama likiditesi düşüktür; acil durumlar için finansal nakit tamponunu ihmal etme.',
+    'Varlıklarının %{rePct} kadarı gayrimenkulde toplanmış. Arsa veya daireyi parça parça satıp dengeleme yapılamayacağı için, finansal portföyünü (hisse/altın/nakit) yeni nakitlerle büyütmek en akıllı yol.',
+    'Yüksek gayrimenkul payı (%{rePct}) toplam servetini tek bir piyasa döngüsüne bağlar. Bundan sonraki birikimlerini likit finansal varlıklara yönlendirmek esnekliğini artırır.',
+    'Gayrimenkul odaklı güçlü bir tabanın var (%{rePct}). Nakde dönüş hızı yavaş olduğu için yanında en az %10–15 likit fon/mevduat bulundurmak finansal güvenliğini tamamlar.',
+    'Daire/arsa gibi bölünemez varlıklar portföyün %{rePct} kısmını kapladığında "Al ve sat" yerine "Sadece alım" moduyla diğer varlıkları büyütmek çok daha gerçekçidir.'
+  ],
+  re_balanced:[
+    'Gayrimenkul (%{rePct}) ile likit finansal varlıkların bir arada bulunması servet yapına hem fiziksel dayanak hem de nakde çevrilebilirlik kazandırıyor.',
+    'Taşınmaz payın %{rePct} ile sağlıklı bir dengede; hem gayrimenkul korumasından faydalanıyorsun hem de finansal piyasalardaki fırsatlara açık kalıyorsun.',
+    'Fiziksel varlık (%{rePct}) + likit yatırım araçları kombinasyonu kriz dönemlerinde portföyün dayanıklılığını belirgin biçimde yükseltir.'
+  ],
+  crypto_high:[
+    'Kripto ağırlığın %{cryPct} ile yüksek risk bölgesinde. Bitcoin/Ethereum yüksek getiri potansiyeli taşır ama %40–60’lık sert düşüşlerde portföy psikolojisini zorlayabilir.',
+    'Portföyünün %{cryPct} kadarı kripto varlıklarda. Genellikle %5–15 bandı portföye büyüme ivmesi katarken riski sınırlı tutar; sert yükselişlerde kârı diğer varlıklara aktarmak iyi fikirdir.',
+    'Kripto payın (%{cryPct}) portföy volatilitesini ciddi biçimde yukarı çekiyor. Bu oranı bilinçli taşıyorsan mutlaka güçlü bir nakit/altın dengeleyicisi tut.',
+    'Yüksek kripto oranı (%{cryPct}) boğa piyasasında portföyü uçurur ama ayı sezonunda sabır testi yapar; kademeli dengeleme disiplini burada hayat kurtarır.'
+  ],
+  crypto_mod:[
+    'Kripto ağırlığın %{cryPct} ile kontrollü bir uydu (satellite) pozisyonunda; portföyün ana dengesini bozmadan yüksek büyüme potansiyeline kapı aralıyor.',
+    '%{cryPct} kripto payı modern portföy çeşitlendirmesi için kararında bir oran; ani yükselişlerde fazlasını kırpıp sabit varlıklara aktarabilirsin.',
+    'Kripto riskini %{cryPct} bandında tutman akıllıca: aşağı yönlü riskin sınırlı, yukarı yönlü getiri katkın ise anlamlı.'
+  ],
+  metal_high:[
+    'Altın ve gümüş gibi değerli madenlerin toplam payı %{metPct} seviyesinde. Enflasyon ve kur şoklarına karşı harika bir zırh, ama uzun vadede üretim/temettü getiren hisse payını da canlı tut.',
+    'Değerli maden ağırlığın oldukça baskın (%{metPct}). Güvenli liman kalkanın çok sağlam; büyüme motorunu güçlendirmek için yeni eklemelerde BIST/S&P 500 tarafını destekleyebilirsin.',
+    'Portföyünün %{metPct} kadarı altın/gümüşte. Kriz anlarında yüz güldürür ama faiz veya kâr payı üretmediği için uzun vadeli bileşik büyümede hisse desteği önemlidir.'
+  ],
+  metal_good:[
+    'Altın ve gümüş (%{metPct}) portföyünde tam kararında bir koruma kalkanı oluşturuyor; özellikle kur ve enflasyon dalgalanmalarında dengeleyici rol oynuyor.',
+    '%{metPct} değerli maden payı, hisse senetlerindeki olası düşüşleri yumuşatmak için ideal bir sigorta bandında.'
   ],
   div_low:[
-    'Şu an yalnızca {activeN} aktif varlığın var. En az 3–4 farklı varlık sınıfıyla (örneğin hisse, altın, nakit/sabit getiri) riski bölmek çok daha güvenli.',
+    'Şu an yalnızca {activeN} aktif varlığın var. En az 3–4 farklı varlık sınıfıyla (hisse, altın/gümüş, nakit, isteğe göre kripto/gayrimenkul) riski bölmek çok daha güvenli.',
     'Çeşitlendirme puanın düşük çünkü portföy çok az kalemden oluşuyor ({activeN} varlık). Birbirinden farklı hareket eden 1–2 varlık daha ekleyebilirsin.',
-    'Sadece {activeN} varlıkla ilerlemek tüm performansı dar bir alana sıkıştırır; ters korelasyonlu (örneğin altın veya yabancı endeks) bir kalem dengeyi güçlendirir.',
-    'Portföy tabanın dar kalmış. 4 ila 6 varlık arası bir yapı, hem takip etmesi kolay hem de risk dağıtımı açısından en verimli bölgedir.',
-    'Tek veya iki kalemli portföylerde dalgalanma sert olur. Ayarlar’dan yeni varlık ekleyerek sepetini farklı piyasa koşullarına hazırlayabilirsin.',
-    'Çeşitlendirme yatırımda "bedava öğle yemeği" olarak bilinir; {activeN} varlıktan 4+ varlığa çıkmak riski düşürürken getiriyi korur.',
-    'Mevcut yapıda koruyucu bir denge ayağı eksik görünüyor. Yerel piyasa riskini bölmek için global endeks veya değerli maden eklemeyi değerlendir.',
-    'Az sayıda varlık ({activeN}) kolay takip edilir ama sektör veya ülke bazlı şoklara karşı kırılgandır.',
-    'Çeşitlendirme skorunu yükseltmenin en hızlı yolu, mevcut varlıklarınla aynı yönde hareket etmeyen en az 2 yeni varlık eklemek.',
-    'Sepetini 3–5 ana sütun üzerine kurmak (örneğin yerli hisse, yabancı hisse, altın, nakit) her ekonomik döngüde ayakta kalmanı sağlar.'
+    'Sadece {activeN} varlıkla ilerlemek tüm performansı dar bir alana sıkıştırır; ters korelasyonlu bir kalem dengeyi güçlendirir.',
+    'Portföy tabanın dar kalmış. 4 ila 7 varlık arası bir yapı, hem takip etmesi kolay hem de risk dağıtımı açısından en verimli bölgedir.'
   ],
   div_good:[
     '{activeN} aktif varlık ve {classN} farklı varlık sınıfıyla çeşitlendirme yapın oldukça sağlıklı görünüyor.',
     'Çeşitlendirme dengen güçlü: ne tek bir varlığa mahkûmsun ne de takip edemeyeceğin kadar kalabalık bir listen var.',
-    'Sepetindeki varlık sayısı ({activeN}) ideal bantta; her kalem toplam performansa anlamlı katkı verebilecek ölçekte.',
-    'Farklı varlık sınıflarını bir arada tutman, bir piyasa durgunlaştığında diğerinin portföyü taşımasına imkân tanıyor.',
-    'Çeşitlendirme puanın yüksek; gereksiz yeni varlık eklemek yerine mevcut çekirdek sepetini düzenli beslemek en verimli yaklaşım.',
-    'Çoklu varlık yapın dengeli duruyor. Bu sade ve güçlü mimariyi koruyarak sadece ağırlık disiplinini sürdürmen yeterli.',
-    'Portföyün ne aşırı dar ne de aşırı dağınık ({activeN} varlık); uzun vadeli yönetim için tam kararında bir yapı.',
-    'Güçlü çeşitlendirme sayesinde tek bir piyasa haberinin tüm birikimini sarsma ihtimali belirgin biçimde azalmış.'
+    'Farklı varlık sınıflarını ({classN} sınıf) bir arada tutman, bir piyasa durgunlaştığında diğerinin portföyü taşımasına imkân tanıyor.',
+    'Çoklu varlık yapın dengeli duruyor. Bu sade ve güçlü mimariyi koruyarak sadece ağırlık disiplinini sürdürmen yeterli.'
   ],
   div_frag:[
     'Sepetinde {activeN} farklı varlık var ve bazıları çok küçük (toz) oranlarda kalmış. Çok fazla kalem takibi zorlaştırır ve etkiyi seyreltir.',
-    'Aşırı çeşitlendirme (diworsification) belirtisi: %2–3 altındaki çok küçük pozisyonlar ikiye katlansa bile toplam portföyüne neredeyse hiç etki etmez.',
-    'Portföyün biraz fazla parçalanmış ({activeN} varlık). Benzer nitelikteki varlıkları birleştirip 4–7 güçlü ana kaleme inmek yönetimi çok kolaylaştırır.',
-    'Küçük tutarlı çok sayıda varlık yerine daha net 5–6 odak kalem seçmek hem dengeleme işlemlerini hem komisyonları azaltır.',
-    'Sepetteki varlık sayısı artmış; her birinin gerçekten farklı bir risk sınıfını temsil ettiğinden emin ol, aynı işi yapanları birleştirebilirsin.',
-    'Dağınık bir listede düzenli rebalancing yapmak zorlaşır. En küçük birkaç kalemi ana varlıklarına dahil etmeyi düşünebilirsin.',
-    '{activeN} kalemi aynı anda takip etmek zaman alır; sadeleştirilmiş bir portföy çoğu zaman daha tutarlı sonuç verir.',
-    'Portföyünde çok düşük ağırlıklı pozisyonlar var; bunları ya anlamlı bir hedefe (%5+) taşı ya da ana pozisyonlarda konsolide et.'
+    'Aşırı çeşitlendirme belirtisi: %2–3 altındaki çok küçük pozisyonlar ikiye katlansa bile toplam portföyüne neredeyse hiç etki etmez.',
+    'Portföyün biraz fazla parçalanmış ({activeN} varlık). Benzer nitelikteki varlıkları birleştirip 4–7 güçlü ana kaleme inmek yönetimi çok kolaylaştırır.'
   ],
   cash_deploy_good:[
     'Girdiğin {cashAmt} {cur} yeni nakit, hedef uyumunu %{ob} seviyesinden %{oa} seviyesine sıçratıyor—satış yapmadan harika bir toparlama!',
     'Yeni nakit girişi portföy puanını {scNow}’dan {scAfter}’a (+{scGain} puan) yükseltiyor. Planlanan alımları uygulamak için çok iyi bir an.',
-    'Ekleyeceğin {cashAmt} {cur} nakit sayesinde hiçbir varlığı satmadan dengeni ciddi biçimde iyileştiriyorsun; vergi ve satış maliyeti sıfır.',
-    'Bu nakit katkısı özellikle geride kalan {under} kalemini hızla hedefe yaklaştırıyor; "Sadece alım" stratejisi tam burada parlıyor.',
-    'Planlanan alım sonrası sepetin çok daha sağlıklı bir yapıya kavuşacak (%{ob} → %{oa}). Düzenli nakit girişinin gücü burada görülüyor.',
-    'Girdiğin yeni nakit dengeleme için fazlasıyla etkili: satış gerektirmeden sapmanın büyük bölümünü tek hamlede temizliyor.'
+    'Ekleyeceğin {cashAmt} {cur} nakit sayesinde hiçbir varlığı satmadan dengeni ciddi biçimde iyileştiriyorsun; satış maliyeti sıfır.',
+    'Bu nakit katkısı özellikle geride kalan {under} kalemini hızla hedefe yaklaştırıyor; "Sadece alım" stratejisi tam burada parlıyor.'
   ],
   cash_deploy_partial:[
     'Girdiğin {cashAmt} {cur} nakit dengeyi %{ob} → %{oa} seviyesine iyileştiriyor; kalan küçük farkı bir sonraki alım döneminde kapatabilirsin.',
     'Yeni nakit doğru yönde güzel bir adım atıyor, ancak sapma büyük olduğu için tek seferde %100 kapanmıyor. Sabırlı şekilde 1–2 dönem daha devam edebilirsin.',
-    'Satış yapmadan {cashAmt} {cur} eklemek portföyü rahatlatıyor; daha hızlı tam denge istersen "Al ve sat" moduna göz atabilirsin.',
     'Eklenecek nakit öncelikle en çok geride kalan {under} kalemine akıyor—akıllı dağıtım algoritması en büyük açığı kapatıyor.'
   ],
   cash_deploy_none:[
     'Henüz "Eklenecek yeni nakit" girmedin. Yakında kenara koyacağın bir tutar varsa kutuya yazıp satış yapmadan dengenin nasıl düzeleceğini simüle edebilirsin.',
     'Yeni nakit girmediğin için "Sadece alım" modunda işlem görünmüyor; mevcut portföy içinde dengeleme görmek için "Al ve sat" sekmesine geçebilirsin.',
-    'Düzenli aylık yatırım tutarını "Eklenecek yeni nakit" alanına yazarak o ay hangi varlıktan tam ne kadar alman gerektiğini saniyeler içinde planla.',
-    'Elindeki sepeti nakit eklemeden dengelemek istiyorsan "Al ve sat" modunu açıp {over} fazlasından {under} tarafına ne kadar aktarabileceğini görebilirsin.'
+    'Düzenli aylık yatırım tutarını "Eklenecek yeni nakit" alanına yazarak o ay hangi varlıktan tam ne kadar alman gerektiğini saniyeler içinde planla.'
   ],
   target_warn:[
     'Ayarlar’daki hedef yüzdelerin toplamı %{tSum} yapıyor. Hesaplamalar otomatik oranlanıyor ama net takip için Ayarlar’dan "Toplamı 100’e ölçekle" butonuna basabilirsin.',
-    'Hedef toplamı %100 değil (%{tSum}). Oransal hesaplama çalışmaya devam eder, fakat hedeflerini tam %100’e sabitlemek kafa karışıklığını önler.',
-    'Ayarlar sekmesinde hedef yüzdelerin toplamı %100’den sapmış (%{tSum}); tek tıkla ölçekleyip temiz bir plana kavuşabilirsin.',
-    'Hedef dağılım toplamı %{tSum} görünüyor. Gerçek hedef ağırlıklarını net görmek için Ayarlar’da toplamı %100’e eşitlemeni öneririm.'
+    'Hedef toplamı %100 değil (%{tSum}). Oransal hesaplama çalışmaya devam eder, fakat hedeflerini tam %100’e sabitlemek kafa karışıklığını önler.'
   ],
   zombie_warn:[
     'Hedef yüzdesi %0 olan ama içinde hâlâ bakiye bulunan varlıklar var ({zombie}). Bunları ya yeniden hedefe dahil et ya da kademeli çıkış planla.',
-    '{zombie} için hedef %0 görünüyor ancak elinde bakiye duruyor. Çıkış yapmayı planlıyorsan "Al ve sat" modunda tam satış tutarını görebilirsin.',
-    'Portföyünde artık hedeflemediğin bir kalem ({zombie}) yer kaplıyor; bu bakiyeyi hedeflediğin ana varlıklara aktarmak sepeti sadeleştirir.',
-    'Hedefi %0 olan {zombie} pozisyonu portföy sapmasını artırıyor; niyetin tutmaksa küçük de olsa bir hedef yüzdesi tanımla.'
+    '{zombie} için hedef %0 görünüyor ancak elinde bakiye duruyor. Çıkış yapmayı planlıyorsan "Al ve sat" modunda tam satış tutarını görebilirsin.'
   ],
   profile_aggr:[
     'Portföyünün %{riskPct} kadarı hisse ve kripto gibi büyüme odaklı yüksek volatilite varlıklarında. Uzun vadeli (5+ yıl) getiri potansiyeli yüksek, ama sert dalgalanmalara hazırlıklı ol.',
-    'Agresif bir büyüme profilin var (%{riskPct} hisse/kripto). Genç ve uzun vadeli bir ufka sahipsen güçlü bir yapı; ancak koruyucu bir altın/tahvil ayağı stresli aylarda rahatlatır.',
-    'Yüksek getiri arayışı belirgin (%{riskPct} riskli varlık). Bu yapıda duygusal karar vermemek için portföye her gün değil, aylık periyotlarda bakmak daha sağlıklıdır.',
-    'Büyüme motorun çok güçlü çalışıyor, fakat düşüş dönemlerinde %20–30’luk geri çekilmeler bu profilin doğal parçasıdır; bunu göze alıyorsan yola devam.'
+    'Agresif bir büyüme profilin var (%{riskPct} hisse/kripto). Uzun vadeli bir ufka sahipsen güçlü bir yapı; koruyucu altın/nakit ayağı stresli aylarda rahatlatır.'
   ],
   profile_def:[
-    'Portföyünün %{safePct} kadarı nakit, mevduat, tahvil veya altın gibi defansif varlıklarda. Sermaye koruma odaklı, düşük stresli bir dağılım.',
-    'Koruyucu ve temkinli bir yapı kurmuşsun (%{safePct} güvenli liman). Düşüşlerde az etkilenirsin, ancak uzun vadede reel büyüme için hisse/endeks payını biraz artırmayı düşünebilirsin.',
-    'Defansif ağırlık baskın (%{safePct}). Kısa-orta vadeli hedeflerin varsa harika bir kalkan; 5+ yıllık birikimde ise biraz daha büyüme varlığı eklemek bileşik getiriyi hızlandırır.',
-    'Sakin ve korunaklı bir portföy profili: volatilite düşük, uyku kalitesi yüksek. Risk iştahın arttıkça kademeli olarak hisse tarafını güçlendirebilirsin.'
+    'Portföyünün %{safePct} kadarı nakit, mevduat, tahvil veya değerli maden gibi defansif varlıklarda. Sermaye koruma odaklı, düşük stresli bir dağılım.',
+    'Koruyucu ve temkinli bir yapı kurmuşsun (%{safePct} güvenli liman). Uzun vadede reel büyüme için hisse/endeks payını biraz artırmayı düşünebilirsin.'
   ],
   profile_bal:[
     'Hisse/büyüme, değerli maden ve nakit arasında çok yönlü bir denge kurmuşsun—hem yükselişten pay alan hem düşüşte direnen "dört mevsim" bir yapı.',
-    'Riskli ve koruyucu varlıklar arasındaki dengen oldukça olgun görünüyor. Farklı ekonomik senaryolarda (enflasyon, durgunluk, büyüme) çalışan bir mimari.',
-    'Portföyün tek bir piyasa senaryosuna bahis oynamıyor; büyüme ve koruma ayakları birbirini dengeliyor. Bu stratejide asıl kazanç istikrarlı dengelemeden gelir.',
-    'Çoklu varlık sınıfı dengen yerinde; piyasa haberlerine göre yön değiştirmek yerine düzenli aralıklarla hedef oranlarına dönmen yeterli.'
+    'Riskli ve koruyucu varlıklar arasındaki dengen oldukça olgun görünüyor. Farklı ekonomik senaryolarda çalışan sağlam bir mimari.'
   ]
 };
 
-function fmtTpl(str,v){
-  return str.replace(/\{(\w+)\}/g,(_,k)=>v[k]!==undefined?v[k]:'');
-}
-function pick(arr,seed){
-  return arr[Math.abs(seed)%arr.length];
-}
+function fmtTpl(str,v){return str.replace(/\{(\w+)\}/g,(_,k)=>v[k]!==undefined?v[k]:'')}
+function pick(arr,seed){return arr[Math.abs(seed)%arr.length]}
 
 function buildAdvice(c,sc){
-  const items=[];
-  const u=S.cur;
+  const items=[],u=S.cur;
   const baseHash=Math.round(c.tot)+Math.round(c.cash)+S.a.length*31+S.advSeed*7;
 
   if(c.tot<=0){
@@ -931,7 +1212,6 @@ function buildAdvice(c,sc){
     return items;
   }
 
-  // Compute key vars
   const gaps=S.a.map((a,i)=>({i,n:a.n||'Adsız',cur:c.cur[i]*100,w:c.w[i]*100,diff:(c.cur[i]-c.w[i])*100}));
   const over=[...gaps].sort((a,b)=>b.diff-a.diff)[0];
   const under=[...gaps].sort((a,b)=>a.diff-b.diff)[0];
@@ -939,8 +1219,13 @@ function buildAdvice(c,sc){
   const top=bySize[0]||{n:'-',cur:0};
   const top2=bySize[1]||{n:'-',cur:0};
   const zombies=S.a.filter((a,i)=>num(a.t)===0&&c.held[i]>0).map(a=>a.n||'Adsız');
-  const riskPct=(sc.now.classes.equity+sc.now.classes.crypto)*100;
-  const safePct=(sc.now.classes.cash+sc.now.classes.metal+sc.now.classes.bond)*100;
+
+  const cls=sc.now.classes;
+  const riskPct=(cls.equity+cls.crypto)*100;
+  const safePct=(cls.cash+cls.metal+cls.bond)*100;
+  const rePct=cls.realestate*100;
+  const cryPct=cls.crypto*100;
+  const metPct=(cls.metal+cls.commodity)*100;
 
   const vars={
     ob:f1(c.ob),oa:f1(c.oa),drift:f1(100-c.ob),
@@ -950,98 +1235,72 @@ function buildAdvice(c,sc){
     liqPct:f1(sc.now.liqRatio*100),activeN:sc.now.activeCount,classN:sc.now.classCount,
     cashAmt:f0(c.cash),cur:u,scNow:sc.now.total,scAfter:sc.after.total,scGain:Math.max(0,sc.after.total-sc.now.total),
     tSum:f1(c.tSum),zombie:zombies.slice(0,2).join(', '),
-    riskPct:f0(riskPct),safePct:f0(safePct)
+    riskPct:f0(riskPct),safePct:f0(safePct),rePct:f0(rePct),cryPct:f0(cryPct),metPct:f0(metPct)
   };
 
-  // 1. Target sum / zombie warnings (if any)
-  if(Math.abs(c.tSum-100)>=0.5){
-    items.push({tag:'Dikkat',cat:'Hedef Planı',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.target_warn,baseHash+1),vars)});
-  }
-  if(zombies.length){
-    items.push({tag:'Dikkat',cat:'Sıfır Hedef',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.zombie_warn,baseHash+2),vars)});
-  }
+  if(Math.abs(c.tSum-100)>=0.5)items.push({tag:'Dikkat',cat:'Hedef Planı',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.target_warn,baseHash+1),vars)});
+  if(zombies.length)items.push({tag:'Dikkat',cat:'Sıfır Hedef',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.zombie_warn,baseHash+2),vars)});
 
-  // 2. Drift / Rebalance urgency
-  if(c.ob>=95){
-    items.push({tag:'Dengede',cat:'Hedef Uyumu',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.perfect,baseHash+3),vars)});
-  }else if(c.ob>=85){
-    items.push({tag:'İyi Gidişat',cat:'Hedef Sapması',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.mild_drift,baseHash+4),vars)});
-  }else if(c.ob>=70){
-    items.push({tag:'Dikkat',cat:'Hedef Sapması',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.mod_drift,baseHash+5),vars)});
-  }else{
-    items.push({tag:'Kritik',cat:'Hedef Sapması',color:'var(--sell)',text:fmtTpl(pick(ADV_BANK.severe_drift,baseHash+6),vars)});
-  }
+  if(c.ob>=95)items.push({tag:'Dengede',cat:'Hedef Uyumu',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.perfect,baseHash+3),vars)});
+  else if(c.ob>=85)items.push({tag:'İyi Gidişat',cat:'Hedef Sapması',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.mild_drift,baseHash+4),vars)});
+  else if(c.ob>=70)items.push({tag:'Dikkat',cat:'Hedef Sapması',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.mod_drift,baseHash+5),vars)});
+  else items.push({tag:'Kritik',cat:'Hedef Sapması',color:'var(--sell)',text:fmtTpl(pick(ADV_BANK.severe_drift,baseHash+6),vars)});
 
-  // 3. Concentration
-  if(sc.now.maxShare>0.50){
-    items.push({tag:'Kritik',cat:'Yoğunlaşma',color:'var(--sell)',text:fmtTpl(pick(ADV_BANK.conc_crit,baseHash+7),vars)});
-  }else if(sc.now.maxShare>0.38){
-    items.push({tag:'Dikkat',cat:'Yoğunlaşma',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.conc_mod,baseHash+8),vars)});
-  }else if(S.a.length>=4&&sc.now.top2Share>0.82){
-    items.push({tag:'Dikkat',cat:'Ağırlık Dağılımı',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.top2_heavy,baseHash+9),vars)});
-  }
+  // Asset-class specific insights (Real Estate, Crypto, Metals)
+  if(rePct>=50)items.push({tag:'Likidite',cat:'Gayrimenkul',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.re_heavy,baseHash+23),vars)});
+  else if(rePct>=15)items.push({tag:'Dengede',cat:'Gayrimenkul',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.re_balanced,baseHash+24),vars)});
 
-  // 4. Cash Ratio
-  if(sc.now.liqRatio<0.03){
-    items.push({tag:'Fırsat',cat:'Nakit Oranı',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.cash_zero,baseHash+10),vars)});
-  }else if(sc.now.liqRatio<0.10){
-    items.push({tag:'Bilgi',cat:'Nakit Oranı',color:'var(--focus)',text:fmtTpl(pick(ADV_BANK.cash_low,baseHash+11),vars)});
-  }else if(sc.now.liqRatio<=0.28){
-    items.push({tag:'Dengede',cat:'Nakit Oranı',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.cash_optimal,baseHash+12),vars)});
-  }else{
-    items.push({tag:'Fırsat',cat:'Nakit Oranı',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.cash_high,baseHash+13),vars)});
-  }
+  if(cryPct>=22)items.push({tag:'Volatilite',cat:'Kripto',color:'var(--sell)',text:fmtTpl(pick(ADV_BANK.crypto_high,baseHash+25),vars)});
+  else if(cryPct>=5)items.push({tag:'Büyüme',cat:'Kripto',color:'var(--focus)',text:fmtTpl(pick(ADV_BANK.crypto_mod,baseHash+26),vars)});
 
-  // 5. Diversification
-  if(sc.now.activeCount<=2){
-    items.push({tag:'Dikkat',cat:'Çeşitlendirme',color:'var(--sell)',text:fmtTpl(pick(ADV_BANK.div_low,baseHash+14),vars)});
-  }else if(sc.now.activeCount>=8||S.a.filter((_,i)=>c.cur[i]>0&&c.cur[i]<0.025).length>=3){
-    items.push({tag:'Strateji',cat:'Çeşitlendirme',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.div_frag,baseHash+15),vars)});
-  }else if(sc.now.neff>=3.2){
-    items.push({tag:'Dengede',cat:'Çeşitlendirme',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.div_good,baseHash+16),vars)});
-  }
+  if(metPct>=52)items.push({tag:'Denge',cat:'Değerli Maden',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.metal_high,baseHash+27),vars)});
+  else if(metPct>=15&&metPct<=40)items.push({tag:'Kalkan',cat:'Değerli Maden',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.metal_good,baseHash+28),vars)});
 
-  // 6. Cash deployment actionability
+  if(sc.now.maxShare>0.50&&rePct<50)items.push({tag:'Kritik',cat:'Yoğunlaşma',color:'var(--sell)',text:fmtTpl(pick(ADV_BANK.conc_crit,baseHash+7),vars)});
+  else if(sc.now.maxShare>0.38&&rePct<40)items.push({tag:'Dikkat',cat:'Yoğunlaşma',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.conc_mod,baseHash+8),vars)});
+  else if(S.a.length>=4&&sc.now.top2Share>0.84)items.push({tag:'Dikkat',cat:'Ağırlık Dağılımı',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.top2_heavy,baseHash+9),vars)});
+
+  if(sc.now.liqRatio<0.03)items.push({tag:'Fırsat',cat:'Nakit Oranı',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.cash_zero,baseHash+10),vars)});
+  else if(sc.now.liqRatio<0.10)items.push({tag:'Bilgi',cat:'Nakit Oranı',color:'var(--focus)',text:fmtTpl(pick(ADV_BANK.cash_low,baseHash+11),vars)});
+  else if(sc.now.liqRatio<=0.28)items.push({tag:'Dengede',cat:'Nakit Oranı',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.cash_optimal,baseHash+12),vars)});
+  else items.push({tag:'Fırsat',cat:'Nakit Oranı',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.cash_high,baseHash+13),vars)});
+
+  if(sc.now.activeCount<=2)items.push({tag:'Dikkat',cat:'Çeşitlendirme',color:'var(--sell)',text:fmtTpl(pick(ADV_BANK.div_low,baseHash+14),vars)});
+  else if(sc.now.activeCount>=9||S.a.filter((_,i)=>c.cur[i]>0&&c.cur[i]<0.025).length>=3)items.push({tag:'Strateji',cat:'Çeşitlendirme',color:'var(--warn)',text:fmtTpl(pick(ADV_BANK.div_frag,baseHash+15),vars)});
+  else if(sc.now.neff>=3.2)items.push({tag:'Dengede',cat:'Çeşitlendirme',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.div_good,baseHash+16),vars)});
+
   if(c.cash>0&&c.oa-c.ob>=1.5){
-    if(c.oa>=92||sc.after.total-sc.now.total>=5){
-      items.push({tag:'Fırsat',cat:'Yeni Nakit',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.cash_deploy_good,baseHash+17),vars)});
-    }else{
-      items.push({tag:'Strateji',cat:'Yeni Nakit',color:'var(--focus)',text:fmtTpl(pick(ADV_BANK.cash_deploy_partial,baseHash+18),vars)});
-    }
+    if(c.oa>=92||sc.after.total-sc.now.total>=5)items.push({tag:'Fırsat',cat:'Yeni Nakit',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.cash_deploy_good,baseHash+17),vars)});
+    else items.push({tag:'Strateji',cat:'Yeni Nakit',color:'var(--focus)',text:fmtTpl(pick(ADV_BANK.cash_deploy_partial,baseHash+18),vars)});
   }else if(c.cash===0&&c.ob<92){
     items.push({tag:'Strateji',cat:'Aksiyon',color:'var(--focus)',text:fmtTpl(pick(ADV_BANK.cash_deploy_none,baseHash+19),vars)});
   }
 
-  // 7. Risk profile
-  if(riskPct>=72){
-    items.push({tag:'Profil',cat:'Risk Dengesi',color:'var(--focus)',text:fmtTpl(pick(ADV_BANK.profile_aggr,baseHash+20),vars)});
-  }else if(safePct>=68){
-    items.push({tag:'Profil',cat:'Risk Dengesi',color:'var(--focus)',text:fmtTpl(pick(ADV_BANK.profile_def,baseHash+21),vars)});
-  }else if(sc.now.classCount>=2){
-    items.push({tag:'Profil',cat:'Risk Dengesi',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.profile_bal,baseHash+22),vars)});
-  }
+  if(riskPct>=72)items.push({tag:'Profil',cat:'Risk Dengesi',color:'var(--focus)',text:fmtTpl(pick(ADV_BANK.profile_aggr,baseHash+20),vars)});
+  else if(safePct>=68&&rePct<40)items.push({tag:'Profil',cat:'Risk Dengesi',color:'var(--focus)',text:fmtTpl(pick(ADV_BANK.profile_def,baseHash+21),vars)});
+  else if(sc.now.classCount>=3)items.push({tag:'Profil',cat:'Risk Dengesi',color:'var(--buy)',text:fmtTpl(pick(ADV_BANK.profile_bal,baseHash+22),vars)});
 
   return items.slice(0,6);
 }
 
-/* ===== 6. ALLUVIAL SVG CHART (Mobile-aware labels) ===== */
+/* ===== 9. MOBILE DONUT + DESKTOP ALLUVIAL CHART ===== */
 function mobChart(c){
   const C=getCols();
   const activeKey=S.chartTab==='auto'?(c.tot>0?'cur':'w'):S.chartTab;
   const arr=activeKey==='cur'?c.cur:(activeKey==='post'?c.post:c.w);
   const sumArr=arr.reduce((a,b)=>a+b,0);
-  const r=56,circ=2*Math.PI*r;
+  const r=54,circ=2*Math.PI*r;
   let off=0,segs='';
   if(sumArr>0.001){
     arr.forEach((v,i)=>{
       if(v<=0.001)return;
       const len=v*circ;
       const gap=arr.filter(x=>x>0.001).length>1?2.2:0;
-      segs+=`<circle cx="74" cy="74" r="${r}" fill="none" stroke="${C[i%8][0]}" stroke-width="22" stroke-dasharray="${Math.max(1,len-gap)} ${circ}" stroke-dashoffset="${-off}"/>`;
+      segs+=`<circle cx="72" cy="72" r="${r}" fill="none" stroke="${C[i%8][0]}" stroke-width="22" stroke-dasharray="${Math.max(1,len-gap)} ${circ}" stroke-dashoffset="${-off}"/>`;
       off+=len;
     });
   }else{
-    segs=`<circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--ln)" stroke-width="22" stroke-dasharray="6 6"/>`;
+    segs=`<circle cx="72" cy="72" r="${r}" fill="none" stroke="var(--ln)" stroke-width="22" stroke-dasharray="6 6"/>`;
   }
   const midBig=activeKey==='cur'?(c.tot>0?`%${f0(c.ob)}`:'Boş'):(activeKey==='post'?(c.T>0?`%${f0(c.oa)}`:'Boş'):`${S.a.length}`);
   const midSub=activeKey==='cur'?(c.tot>0?'Hedef uyumu':'Tutar gir'):(activeKey==='post'?(c.T>0?'İşlem sonrası':'Tutar gir'):'Hedef varlık');
@@ -1055,7 +1314,7 @@ function mobChart(c){
   }).join('');
 
   const barRow=(lbl,vals,hasData)=>{
-    if(!hasData)return `<div class="mbar-row"><span class="mbar-lbl">${lbl}</span><div class="mbar-track"><span class="mbar-empty">Tutar girilmedi</span></div></div>`;
+    if(!hasData)return `<div class="mbar-row"><span class="mbar-lbl">${lbl}</span><div class="mbar-track"><span class="mbar-empty">Veri girilmedi</span></div></div>`;
     return `<div class="mbar-row"><span class="mbar-lbl">${lbl}</span><div class="mbar-track">${vals.map((v,i)=>v>0.002?`<span class="mbar-seg" style="flex:${v};background:${C[i%8][0]}"></span>`:'').join('')}</div></div>`;
   };
 
@@ -1070,8 +1329,8 @@ function mobChart(c){
     </div>
     <div class="mchart-body">
       <div class="donut-box">
-        <svg viewBox="0 0 148 148" role="img" aria-label="Portföy dağılım halkası">
-          <circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--ln2)" stroke-width="22"/>
+        <svg viewBox="0 0 144 144" role="img" aria-label="Portföy dağılım halkası">
+          <circle cx="72" cy="72" r="${r}" fill="none" stroke="var(--ln2)" stroke-width="22"/>
           ${segs}
         </svg>
         <div class="donut-mid"><span class="donut-big">${midBig}</span><span class="donut-sub">${midSub}</span></div>
@@ -1123,9 +1382,11 @@ function alluv(c){
   return `<svg viewBox="0 0 ${W} ${H+Y+6}" role="img" aria-label="Sepet dağılımı: şimdi, sonra ve hedef">${s}</svg>`;
 }
 
-/* ===== 7. VIEWS ===== */
+/* ===== 10. VIEWS ===== */
+const icoHtml=(ic,col)=>`<span class="a-ico" style="--c:${col}">${ICONS[ic]||ICONS.other}</span>`;
+
 const vSepet=()=>{
-  const C=getCols();
+  const C=getCols(),hasAuto=S.a.some(a=>a.pm==='auto');
   return `<section class="hero">
     <div>
       <label>Güncel sepet</label>
@@ -1133,6 +1394,7 @@ const vSepet=()=>{
       <p class="sub" id="ov"></p>
       <div class="hero-meta">
         <button class="score-pill" data-v="analiz" id="hero-score" aria-label="Portföy puanı ve öneriler"></button>
+        ${hasAuto?`<button class="sync-pill" data-a="sync" id="sync-btn" aria-label="Fiyatları yenile"></button>`:''}
       </div>
     </div>
     <div class="ctl">
@@ -1146,11 +1408,31 @@ const vSepet=()=>{
   </section>
   <div class="alw" id="al"></div>
   ${S.a.length?'':'<p class="sub">Henüz varlık yok. Ayarlar’dan varlık ekleyin.</p>'}
-  ${S.a.map((x,i)=>`<div class="row sp" style="--c:${C[i%8][0]}">
-    <div class="nm">${E(x.n)||'Adsız'}</div>
-    <div><label>Eldeki tutar (${E(S.cur)})</label><input class="in" data-k="h" data-i="${i}" inputmode="decimal" autocomplete="off" value="${E(x.h)}" placeholder="0"></div>
-    <div class="res" id="s${i}"></div>
-  </div>`).join('')}
+  ${S.a.map((x,i)=>{
+    const col=C[i%8][0],isAuto=x.pm==='auto';
+    return `<div class="row sp" style="--c:${col}">
+      <div class="a-head">
+        ${icoHtml(x.ic,col)}
+        <div class="a-titles">
+          <div class="nm">${E(x.n)||'Adsız'}</div>
+          <div class="a-sub">
+            ${x.sym?`<span class="code-tag">${E(x.sym)}</span>`:''}
+            <span>${isAuto?'Adet × Fiyat':'Elle tutar'}</span>
+          </div>
+        </div>
+      </div>
+      <div class="val-box">
+        ${isAuto
+          ?`<label>Eldeki adet / pay</label>
+            <input class="in" data-k="q" data-i="${i}" inputmode="decimal" autocomplete="off" value="${E(x.q)}" placeholder="0">
+            <div class="unit-meta" id="um${i}"></div>`
+          :`<label>Eldeki tutar (${E(S.cur)})</label>
+            <input class="in" data-k="h" data-i="${i}" inputmode="decimal" autocomplete="off" value="${E(x.h)}" placeholder="0">`
+        }
+      </div>
+      <div class="res" id="s${i}"></div>
+    </div>`;
+  }).join('')}
   <div class="tot" id="sum"></div>
   <div class="quick-adv" id="quick-adv"></div>`;
 };
@@ -1185,18 +1467,43 @@ const vAyar=()=>{
   <div class="sh"><h2>Hedef dağılım</h2><span class="chip" id="ss"></span></div>
   <div class="rb" id="rb"></div>
   <div class="tools">
+    <button data-a="open-tpl" class="pill-btn primary">+ Varlık ekle</button>
     <button data-a="eq">Eşit dağıt</button>
-    <button data-a="norm">Toplamı 100’e ölçekle</button>
-    <button data-a="add">+ Varlık ekle</button>
+    <button data-a="norm">100’e ölçekle</button>
   </div>
-  <p class="note" style="margin:4px 0 8px">Sıralamak için soldaki <b>⋮⋮</b> tutamacından tutup yukarı-aşağı sürükle.</p>
+  <p class="note" style="margin:4px 0 8px">Sıralamak için <b>⋮⋮</b> tutamacından tutup sürükle. Otomatik fiyat için kod yaz (örn. OJK, KGM, ZPX30, AFA, BGP, BTC) veya Arsa/Daire için <b>Elle (₺)</b> modunu seç.</p>
   <div id="asset-list">
-  ${S.a.map((x,i)=>`<div class="row st" data-idx="${i}" style="--c:${C[i%8][0]}">
-    <button class="drag-handle" type="button" data-drag="${i}" aria-label="${E(x.n||'Varlık')} sırasını taşı">${gripSvg}</button>
-    <input class="in nm" data-k="n" data-i="${i}" value="${E(x.n)}" placeholder="Varlık adı" aria-label="Varlık adı">
-    <div class="pct"><input class="in" data-k="t" data-i="${i}" inputmode="decimal" autocomplete="off" value="${E(x.t)}" aria-label="Hedef yüzde"><span>%</span></div>
-    <button class="x" data-del="${i}" aria-label="Varlığı sil">×</button>
-  </div>`).join('')}
+  ${S.a.map((x,i)=>{
+    const col=C[i%8][0],isAuto=x.pm==='auto';
+    return `<div class="row st" data-idx="${i}" style="--c:${col}">
+      <button class="drag-handle" type="button" data-drag="${i}" aria-label="${E(x.n||'Varlık')} sırasını taşı">${gripSvg}</button>
+      ${icoHtml(x.ic,col)}
+      <input class="in nm" data-k="n" data-i="${i}" value="${E(x.n)}" placeholder="Varlık adı" aria-label="Varlık adı">
+      <div class="pct"><input class="in" data-k="t" data-i="${i}" inputmode="decimal" autocomplete="off" value="${E(x.t)}" aria-label="Hedef yüzde"><span>%</span></div>
+      <button class="x" data-del="${i}" aria-label="Varlığı sil">×</button>
+      <div class="st-meta">
+        <button type="button" class="st-mode-btn ${isAuto?'auto':''}" data-pm="${i}">${isAuto?'Otomatik (Adet)':'Elle (₺)'}</button>
+        ${isAuto?`<span>Kod:</span><input class="st-sym" data-k="sym" data-i="${i}" value="${E(x.sym)}" placeholder="OJK / BTC" aria-label="Fiyat kodu">`:'<span>Değeri Sepet’ten elle girilir</span>'}
+      </div>
+    </div>`;
+  }).join('')}
+  </div>
+
+  <div class="sh" style="margin-top:34px"><h2>Otomatik Fiyat Kurulumu</h2></div>
+  <div class="card">
+    <p style="margin:0;font-size:14px;color:var(--mut)">GitHub repona tek bir dosya ekleyerek <b>OJK, BGP, KGM, AFA, ZPX30, BTC, ETH, USD, EUR</b> fiyatlarının her iş günü otomatik güncellenmesini sağlayabilirsin.</p>
+    <details class="setup-box">
+      <summary>Kurulum adımlarını gör (30 saniye) ▾</summary>
+      <ol class="step-ol">
+        <li>Aşağıdaki <b>Workflow Kodunu Kopyala</b> butonuna bas.</li>
+        <li>GitHub reponda <b>Add file → Create new file</b> de ve dosya adına tam olarak <b>.github/workflows/fiyat-guncelle.yml</b> yaz.</li>
+        <li>Kopyaladığın kodu yapıştırıp <b>Commit</b> et. Sonra <b>Actions</b> sekmesinden <b>Fiyatları Güncelle → Run workflow</b> diyerek ilk fiyat dosyasını oluştur.</li>
+      </ol>
+    </details>
+    <div class="gl" style="margin-bottom:0">
+      <button data-a="copy-wf" class="pill-btn primary">Workflow Kodunu Kopyala</button>
+      <button data-a="sync">Fiyatları Şimdi Kontrol Et</button>
+    </div>
   </div>
 
   <div class="sh" style="margin-top:34px"><h2>Görünüm ve Tema</h2></div>
@@ -1259,7 +1566,6 @@ function render(){
     </header>
     ${S.view==='sepet'?vSepet():S.view==='analiz'?vAnaliz():vAyar()}
   `;
-  // Sync mobile bottom nav active state
   document.querySelectorAll('#mob-nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
   upd();
   if(S.view==='ayar')bindDrag();
@@ -1267,7 +1573,6 @@ function render(){
 
 function upd(){
   const c=calc(),sc=calcScores(c),u=E(S.cur),C=getCols();
-  // Mobile nav badge
   const ma=$('mob-analiz-lbl');
   if(ma)ma.innerHTML=c.tot>0?`Analiz <span class="dot-badge">${sc.now.total}</span>`:'Analiz';
 
@@ -1277,14 +1582,48 @@ function upd(){
     const hs=$('hero-score');
     if(hs){
       hs.innerHTML=c.tot>0
-        ?`<span class="score-dot" style="background:${sc.now.color}"></span>Portföy Puanı: <b>${sc.now.total}/100</b> · ${sc.now.grade} ›`
+        ?`<span class="score-dot" style="background:${sc.now.color}"></span>Puan: <b>${sc.now.total}/100</b> · ${sc.now.grade} ›`
         :`<span class="score-dot" style="background:var(--mut)"></span>Portföy Puanı ve Öneriler ›`;
+    }
+    const sb=$('sync-btn');
+    if(sb){
+      const rfSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`;
+      if(LIVE.status==='ok'&&LIVE.updatedAt){
+        const dt=new Date(LIVE.updatedAt).toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+        sb.classList.add('live');
+        sb.innerHTML=`${rfSvg} Fiyatlar güncel (${dt})`;
+      }else{
+        sb.classList.remove('live');
+        sb.innerHTML=`${rfSvg} Fiyatları yenile`;
+      }
     }
     $('al').innerHTML=alluv(c);
     S.a.forEach((x,i)=>{
-      const d=c.d[i],on=Math.abs(d)>=.5;
+      const d=c.d[i],on=Math.abs(d)>=.5,up=getUnitPrice(x);
+      if(x.pm==='auto'){
+        const um=$('um'+i);
+        if(um){
+          const code=(x.sym||'').toUpperCase();
+          const isLive=code&&LIVE.prices[code]>0;
+          const val=c.held[i];
+          if(isLive){
+            um.innerHTML=`<span>Birim: <b>${fPrice(up)} ${u}</b></span><span>Toplam: <b>${f0(val)} ${u}</b></span>`;
+          }else{
+            const activeEl=document.activeElement;
+            const keepFocus=activeEl&&activeEl.dataset.k==='p'&&+activeEl.dataset.i===i;
+            if(!keepFocus){
+              um.innerHTML=`<span>Birim fiyat: <input class="mini-in" data-k="p" data-i="${i}" inputmode="decimal" value="${E(x.p)}" placeholder="0,00"> ${u}</span><span><b>${f0(val)} ${u}</b></span>`;
+            }else{
+              const sp=um.querySelector('span:last-child b');if(sp)sp.textContent=`${f0(val)} ${u}`;
+            }
+          }
+        }
+      }
       const el=$('s'+i);
-      if(el)el.innerHTML=`<div class="pc"><span>Şimdi <b>%${f1(c.cur[i]*100)}</b></span><span>Hedef <b>%${f1(c.w[i]*100)}</b></span><span>Sonra <b>%${f1(c.post[i]*100)}</b></span></div><span class="chip ${on?(d>0?'buy':'sell'):''}">${on?(d>0?'Al +':'Sat −')+f0(Math.abs(d))+' '+u:'Dengede'}</span>`;
+      if(el){
+        const unitHint=on&&x.pm==='auto'&&up>0?` (≈${f0(Math.abs(d)/up)} ad.)`:'';
+        el.innerHTML=`<div class="pc"><span>Şimdi <b>%${f1(c.cur[i]*100)}</b></span><span>Hedef <b>%${f1(c.w[i]*100)}</b></span><span>Sonra <b>%${f1(c.post[i]*100)}</b></span></div><span class="chip ${on?(d>0?'buy':'sell'):''}">${on?(d>0?'Al +':'Sat −')+f0(Math.abs(d))+' '+u+unitHint:'Dengede'}</span>`;
+      }
     });
     $('sum').innerHTML=`<span>Toplam alım <b>+${f0(c.buy)} ${u}</b></span><span>Toplam satış <b>−${f0(c.sell)} ${u}</b></span>`;
     const qa=$('quick-adv'),adv=buildAdvice(c,sc);
@@ -1309,14 +1648,14 @@ function upd(){
       <div class="gauge-delta">
         ${c.tot>0
           ?(diff>0?`İşlem sonrası tahmini: <b>${sc.after.total}/100 (+${diff})</b>`:`İşlem sonrası tahmini: <b>${sc.after.total}/100</b>`)
-          :'Puan için Sepet’ten tutar gir'}
+          :'Puan için Sepet’ten veri gir'}
       </div>
     `;
     const pils=[
       {t:'Hedef Sapması',v:sc.now.drift,max:35,col:C[0][0],d:`Hedefle örtüşme %${f1(c.ob)}`},
       {t:'Varlık Yoğunlaşması',v:sc.now.conc,max:25,col:C[1][0],d:c.tot>0?`En büyük pay %${f1(sc.now.maxShare*100)}`:'Henüz veri yok'},
       {t:'Nakit Oranı',v:sc.now.cash,max:20,col:C[2][0],d:c.tot>0?`Likit + yeni nakit %${f1(sc.now.liqRatio*100)} (ideal %10–25)`:'Henüz veri yok'},
-      {t:'Çeşitlendirme',v:sc.now.div,max:20,col:C[3][0],d:c.tot>0?`${sc.now.activeCount} aktif varlık · ${sc.now.classCount} sınıf`:'Henüz veri yok'}
+      {t:'Çeşitlendirme',v:sc.now.div,max:20,col:C[3][0],d:c.tot>0?`${sc.now.activeCount} aktif varlık · ${sc.now.classCount} varlık sınıfı`:'Henüz veri yok'}
     ];
     $('pillars-box').innerHTML=pils.map(p=>`
       <div>
@@ -1341,7 +1680,34 @@ function upd(){
   }
 }
 
-/* ===== 8. TOUCH & MOUSE DRAG-AND-DROP REORDERING (iOS Safari Native Smooth) ===== */
+/* ===== 11. TEMPLATE PICKER MODAL ===== */
+function openTplModal(){
+  const C=getCols();let ci=0;
+  $('tpl-body').innerHTML=TEMPLATES.map(g=>`
+    <div class="tpl-grp">
+      <div class="tpl-lbl">${g.grp}</div>
+      <div class="tpl-grid">
+        ${g.items.map((it,idx)=>{
+          const col=C[(ci++)%8][0];
+          return `<button class="tpl-btn" data-tpl="${E(g.grp)}::${idx}">
+            ${icoHtml(it.ic,col)}
+            <div><b>${E(it.n)}</b><small>${E(it.sub)}</small></div>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('')+`
+    <div class="tpl-grp">
+      <button class="pill-btn" style="width:100%;justify-content:center" data-tpl="CUSTOM">
+        + Boş Özel Varlık Ekle
+      </button>
+    </div>
+  `;
+  $('tpl-modal').classList.add('open');
+}
+function closeTplModal(){$('tpl-modal').classList.remove('open')}
+
+/* ===== 12. TOUCH & MOUSE DRAG-AND-DROP REORDERING ===== */
 function bindDrag(){
   const list=$('asset-list');
   if(!list)return;
@@ -1357,21 +1723,14 @@ function bindDrag(){
       const rowH=rects[startIdx].height+10;
       const startY=e.clientY;
 
-      handle.setPointerCapture(e.pointerId);
+      try{handle.setPointerCapture(e.pointerId)}catch(err){}
       row.classList.add('dragging');
 
       const onMove=ev=>{
         const dy=ev.clientY-startY;
         row.style.transform=`translate3d(0,${dy}px,0) scale(1.02)`;
         const midY=rects[startIdx].top+rects[startIdx].height/2+dy;
-        let newIdx=startIdx;
-        for(let i=0;i<rects.length;i++){
-          const m=rects[i].top+rects[i].height/2;
-          if(midY>m&&i>newIdx)newIdx=i;
-          else if(midY<m&&i<newIdx)newIdx=i;
-        }
-        // Compute target index cleanly by midpoints
-        newIdx=0;
+        let newIdx=0;
         for(let i=0;i<rects.length;i++){
           if(i===startIdx)continue;
           const m=rects[i].top+rects[i].height/2;
@@ -1398,8 +1757,7 @@ function bindDrag(){
         if(curIdx!==startIdx){
           const [moved]=S.a.splice(startIdx,1);
           S.a.splice(curIdx,0,moved);
-          sv();
-          render();
+          sv();render();
           showToast('Sıralama güncellendi');
         }
       };
@@ -1411,7 +1769,7 @@ function bindDrag(){
   });
 }
 
-/* ===== 9. HIGH-RESOLUTION OFFLINE CANVAS SNAPSHOT FOR SHARING ===== */
+/* ===== 13. HIGH-RESOLUTION OFFLINE CANVAS SNAPSHOT ===== */
 let shareHideAmounts=false,lastShareBlob=null,lastShareUrl='';
 
 function renderShareCard(){
@@ -1424,142 +1782,86 @@ function renderShareCard(){
   cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d');
 
-  // Background
-  ctx.fillStyle=t.bg;
-  ctx.fillRect(0,0,W,H);
-
-  // Subtle decorative top gradient bar
+  ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,H);
   const grd=ctx.createLinearGradient(0,0,W,0);
   grd.addColorStop(0,C[0][0]);grd.addColorStop(0.5,C[1][0]);grd.addColorStop(1,C[2][0]);
   ctx.fillStyle=grd;ctx.fillRect(0,0,W,12);
 
-  // Header: Logo + Date
-  ctx.fillStyle=t.ink;
-  ctx.font='700 44px Unbounded, "Trebuchet MS", sans-serif';
+  ctx.fillStyle=t.ink;ctx.font='700 44px Unbounded, "Trebuchet MS", sans-serif';
   ctx.fillText('denge',pad,96);
 
   const today=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
-  ctx.fillStyle=t.mut;
-  ctx.font='500 26px Onest, -apple-system, sans-serif';
-  ctx.textAlign='right';
-  ctx.fillText(today,W-pad,90);
-  ctx.textAlign='left';
+  ctx.fillStyle=t.mut;ctx.font='500 26px Onest, -apple-system, sans-serif';
+  ctx.textAlign='right';ctx.fillText(today,W-pad,90);ctx.textAlign='left';
 
-  // Top Summary Card (Total + Score Gauge)
   const cardY=132,cardH=300;
-  ctx.fillStyle=t.pn;
-  ctx.beginPath();ctx.roundRect(pad,cardY,W-pad*2,cardH,34);ctx.fill();
+  ctx.fillStyle=t.pn;ctx.beginPath();ctx.roundRect(pad,cardY,W-pad*2,cardH,34);ctx.fill();
   ctx.strokeStyle=t.ln;ctx.lineWidth=2.5;ctx.stroke();
 
-  // Left side of summary card: Total Value & Overlap
-  ctx.fillStyle=t.mut;
-  ctx.font='500 24px Onest, -apple-system, sans-serif';
+  ctx.fillStyle=t.mut;ctx.font='500 24px Onest, -apple-system, sans-serif';
   ctx.fillText('Güncel Sepet',pad+40,cardY+64);
 
-  ctx.fillStyle=t.ink;
-  ctx.font='700 62px Unbounded, "Trebuchet MS", sans-serif';
-  const totTxt=shareHideAmounts?'•••• '+u:`${f0(c.tot)} ${u}`;
-  ctx.fillText(totTxt,pad+40,cardY+142);
+  ctx.fillStyle=t.ink;ctx.font='700 62px Unbounded, "Trebuchet MS", sans-serif';
+  ctx.fillText(shareHideAmounts?'•••• '+u:`${f0(c.tot)} ${u}`,pad+40,cardY+142);
 
-  ctx.fillStyle=t.mut;
-  ctx.font='500 25px Onest, -apple-system, sans-serif';
+  ctx.fillStyle=t.mut;ctx.font='500 25px Onest, -apple-system, sans-serif';
   ctx.fillText(`Hedef uyumu: %${f1(c.ob)}  →  %${f1(c.oa)}`,pad+40,cardY+198);
+  ctx.fillText(S.mode==='buy'?'Mod: Sadece alım':'Mod: Al ve sat',pad+40,cardY+242);
 
-  const modeTxt=S.mode==='buy'?'Mod: Sadece alım':'Mod: Al ve sat';
-  ctx.fillText(modeTxt,pad+40,cardY+242);
-
-  // Right side of summary card: Score Ring
   const gx=W-pad-145,gy=cardY+148,gr=82;
-  ctx.beginPath();ctx.arc(gx,gy,gr,0,Math.PI*2);
-  ctx.strokeStyle=t.ln2;ctx.lineWidth=18;ctx.stroke();
-
+  ctx.beginPath();ctx.arc(gx,gy,gr,0,Math.PI*2);ctx.strokeStyle=t.ln2;ctx.lineWidth=18;ctx.stroke();
   const scCol=sc.now.total>=70?t.buy:(sc.now.total>=55?t.warn:t.sell);
-  ctx.beginPath();
-  ctx.arc(gx,gy,gr,-Math.PI/2,-Math.PI/2+Math.PI*2*(sc.now.total/100));
-  ctx.strokeStyle=c.tot>0?scCol:t.mut;
-  ctx.lineWidth=18;ctx.lineCap='round';ctx.stroke();
+  ctx.beginPath();ctx.arc(gx,gy,gr,-Math.PI/2,-Math.PI/2+Math.PI*2*(sc.now.total/100));
+  ctx.strokeStyle=c.tot>0?scCol:t.mut;ctx.lineWidth=18;ctx.lineCap='round';ctx.stroke();
 
-  ctx.fillStyle=t.ink;
-  ctx.textAlign='center';
-  ctx.font='700 50px Unbounded, "Trebuchet MS", sans-serif';
+  ctx.fillStyle=t.ink;ctx.textAlign='center';ctx.font='700 50px Unbounded, "Trebuchet MS", sans-serif';
   ctx.fillText(String(sc.now.total),gx,gy+14);
-  ctx.fillStyle=t.mut;
-  ctx.font='600 20px Onest, -apple-system, sans-serif';
-  ctx.fillText('PUAN / 100',gx,gy+46);
-  ctx.textAlign='left';
+  ctx.fillStyle=t.mut;ctx.font='600 20px Onest, -apple-system, sans-serif';
+  ctx.fillText('PUAN / 100',gx,gy+46);ctx.textAlign='left';
 
-  // 4 Sub-Score Pills
-  const subY=cardY+cardH+28,subH=124;
-  const subW=(W-pad*2-36)/4;
-  const subs=[
-    ['Hedef',sc.now.drift,35,C[0][0]],
-    ['Yoğunlaşma',sc.now.conc,25,C[1][0]],
-    ['Nakit',sc.now.cash,20,C[2][0]],
-    ['Çeşitlilik',sc.now.div,20,C[3][0]]
-  ];
-  subs.forEach(([lbl,val,mx,col],idx)=>{
+  const subY=cardY+cardH+28,subH=124,subW=(W-pad*2-36)/4;
+  [['Hedef',sc.now.drift,35,C[0][0]],['Yoğunlaşma',sc.now.conc,25,C[1][0]],['Nakit',sc.now.cash,20,C[2][0]],['Çeşitlilik',sc.now.div,20,C[3][0]]].forEach(([lbl,val,mx,col],idx)=>{
     const sx=pad+idx*(subW+12);
     ctx.fillStyle=t.pn;ctx.beginPath();ctx.roundRect(sx,subY,subW,subH,22);ctx.fill();
     ctx.strokeStyle=t.ln;ctx.lineWidth=2;ctx.stroke();
-    ctx.fillStyle=t.mut;ctx.font='600 21px Onest, -apple-system, sans-serif';
-    ctx.fillText(lbl,sx+20,subY+40);
-    ctx.fillStyle=t.ink;ctx.font='700 28px Unbounded, "Trebuchet MS", sans-serif';
-    ctx.fillText(`${val}/${mx}`,sx+20,subY+78);
-    // mini bar
+    ctx.fillStyle=t.mut;ctx.font='600 21px Onest, -apple-system, sans-serif';ctx.fillText(lbl,sx+20,subY+40);
+    ctx.fillStyle=t.ink;ctx.font='700 28px Unbounded, "Trebuchet MS", sans-serif';ctx.fillText(`${val}/${mx}`,sx+20,subY+78);
     ctx.fillStyle=t.ln2;ctx.beginPath();ctx.roundRect(sx+20,subY+94,subW-40,10,5);ctx.fill();
     ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(sx+20,subY+94,Math.max(8,(subW-40)*(val/mx)),10,5);ctx.fill();
   });
 
-  // Stacked Current Allocation Bar
   const barY=subY+subH+34,barW=W-pad*2,barH=44;
-  ctx.fillStyle=t.mut;ctx.font='600 23px Onest, -apple-system, sans-serif';
-  ctx.fillText('Güncel Dağılım',pad,barY);
+  ctx.fillStyle=t.mut;ctx.font='600 23px Onest, -apple-system, sans-serif';ctx.fillText('Güncel Dağılım',pad,barY);
   let bx=pad;
   const srcW=c.tot>0?c.cur:c.w;
   srcW.forEach((v,i)=>{
     if(v<=0.002)return;
     const w=v*barW;
-    ctx.fillStyle=C[i%8][0];
-    ctx.beginPath();ctx.roundRect(bx,barY+16,Math.max(4,w-4),barH,10);ctx.fill();
+    ctx.fillStyle=C[i%8][0];ctx.beginPath();ctx.roundRect(bx,barY+16,Math.max(4,w-4),barH,10);ctx.fill();
     if(w>70){
       ctx.fillStyle=C[i%8][1];ctx.font='700 20px Onest, -apple-system, sans-serif';
-      ctx.textAlign='center';
-      ctx.fillText(`${f0(v*100)}%`,bx+w/2-2,barY+45);
-      ctx.textAlign='left';
+      ctx.textAlign='center';ctx.fillText(`${f0(v*100)}%`,bx+w/2-2,barY+45);ctx.textAlign='left';
     }
     bx+=w;
   });
 
-  // Asset Rows List
   let ry=barY+86;
   S.a.slice(0,8).forEach((a,i)=>{
     const d=c.d[i],on=Math.abs(d)>=0.5;
     ctx.fillStyle=t.pn;ctx.beginPath();ctx.roundRect(pad,ry,barW,64,18);ctx.fill();
     ctx.fillStyle=C[i%8][0];ctx.beginPath();ctx.roundRect(pad,ry,10,64,5);ctx.fill();
-
     ctx.fillStyle=t.ink;ctx.font='600 25px Unbounded, "Trebuchet MS", sans-serif';
-    const nm=(a.n||'Adsız').slice(0,18);
-    ctx.fillText(nm,pad+28,ry+41);
-
+    ctx.fillText((a.n||'Adsız').slice(0,18),pad+28,ry+41);
     ctx.fillStyle=t.mut;ctx.font='500 23px Onest, -apple-system, sans-serif';
     ctx.fillText(`Şimdi %${f1(c.cur[i]*100)}  ·  Hedef %${f1(c.w[i]*100)}`,pad+370,ry+40);
-
-    // Right badge
     const badgeTxt=on?(shareHideAmounts?(d>0?'Alım':'Satış'):((d>0?'+':'−')+f0(Math.abs(d))+' '+u)):'Dengede';
     ctx.font='700 22px Onest, -apple-system, sans-serif';
-    const tw=ctx.measureText(badgeTxt).width+34;
-    const rx=W-pad-tw-16;
-    ctx.fillStyle=on?(d>0?t.buy:t.sell):t.pn2;
-    ctx.beginPath();ctx.roundRect(rx,ry+13,tw,38,19);ctx.fill();
-    ctx.fillStyle=on?(d>0?t.buyInk:t.sellInk):t.mut;
-    ctx.textAlign='center';
-    ctx.fillText(badgeTxt,rx+tw/2,ry+39);
-    ctx.textAlign='left';
-
+    const tw=ctx.measureText(badgeTxt).width+34,rx=W-pad-tw-16;
+    ctx.fillStyle=on?(d>0?t.buy:t.sell):t.pn2;ctx.beginPath();ctx.roundRect(rx,ry+13,tw,38,19);ctx.fill();
+    ctx.fillStyle=on?(d>0?t.buyInk:t.sellInk):t.mut;ctx.textAlign='center';ctx.fillText(badgeTxt,rx+tw/2,ry+39);ctx.textAlign='left';
     ry+=76;
   });
 
-  // Top Insight Box at Bottom
   const adv=buildAdvice(c,sc)[0];
   if(adv){
     const iy=ry+12,ih=140;
@@ -1568,28 +1870,21 @@ function renderShareCard(){
     ctx.fillStyle=t.mut;ctx.font='700 20px Onest, -apple-system, sans-serif';
     ctx.fillText(`ÖNERİ · ${adv.cat.toUpperCase()}`,pad+28,iy+38);
     ctx.fillStyle=t.ink;ctx.font='500 24px Onest, -apple-system, sans-serif';
-    // Simple 2-line wrap
     const words=adv.text.split(' ');let line='',ly=iy+76,lines=0;
     for(const w of words){
       const test=line?line+' '+w:w;
-      if(ctx.measureText(test).width>barW-56){
-        ctx.fillText(line,pad+28,ly);ly+=34;lines++;line=w;
-        if(lines>=2)break;
-      }else line=test;
+      if(ctx.measureText(test).width>barW-56){ctx.fillText(line,pad+28,ly);ly+=34;lines++;line=w;if(lines>=2)break;}
+      else line=test;
     }
     if(lines<2&&line)ctx.fillText(line,pad+28,ly);
   }
 
-  // Footer
   ctx.fillStyle=t.mut;ctx.font='500 20px Onest, -apple-system, sans-serif';
-  ctx.textAlign='center';
-  ctx.fillText('Denge — Sepet Dengeleyici',W/2,H-26);
-  ctx.textAlign='left';
+  ctx.textAlign='center';ctx.fillText('Denge — Sepet Dengeleyici',W/2,H-26);ctx.textAlign='left';
 
   if(lastShareUrl)URL.revokeObjectURL(lastShareUrl);
   cv.toBlob(blob=>{
-    lastShareBlob=blob;
-    lastShareUrl=URL.createObjectURL(blob);
+    lastShareBlob=blob;lastShareUrl=URL.createObjectURL(blob);
     $('sh-prev').innerHTML=`<img src="${lastShareUrl}" alt="Portföy özeti ekran görüntüsü">`;
   },'image/png');
 }
@@ -1607,22 +1902,38 @@ function showToast(msg){
   const t=$('toast');if(!t)return;
   t.textContent=msg;t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.classList.remove('show'),2300);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
 }
 
-/* ===== 10. EVENT HANDLERS ===== */
+function copyText(txt,okMsg){
+  const fb=()=>{
+    const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');showToast(okMsg);}catch(e){showToast('Kopyalanamadı');}
+    ta.remove();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>showToast(okMsg),fb);
+  }else fb();
+}
+
+/* ===== 14. EVENT HANDLERS ===== */
 app.addEventListener('input',e=>{
   const t=e.target,k=t.dataset.k;if(!k)return;
-  if(t.dataset.i!==undefined)S.a[+t.dataset.i][k]=t.value;
-  else S[k]=t.value;
+  if(t.dataset.i!==undefined){
+    const a=S.a[+t.dataset.i];
+    a[k]=k==='sym'?t.value.toUpperCase().trim():t.value;
+    if(k==='n'){
+      a.cat=inferCat(a.n,a.sym);
+      a.ic=inferIcon(a.n,a.cat,a.sym);
+    }
+  }else S[k]=t.value;
   sv();upd();
 });
 
 function handleAction(b){
   const d=b.dataset;
-  if(d.ct){
-    S.chartTab=d.ct;sv();upd();return;
-  }
+  if(d.ct){S.chartTab=d.ct;sv();upd();return}
   if(d.m){
     S.mode=d.m;
     app.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===S.mode));
@@ -1632,22 +1943,21 @@ function handleAction(b){
     S.theme=d.th;sv();render();genTouchIcon();
     showToast(`${THEMES[d.th].name} teması seçildi`);return;
   }
-  if(d.sc){
-    S.scheme=d.sc;sv();render();return;
+  if(d.sc){S.scheme=d.sc;sv();render();return}
+  if(d.pm!==undefined){
+    const a=S.a[+d.pm];
+    a.pm=a.pm==='auto'?'manual':'auto';
+    sv();render();return;
   }
+  if(d.a==='open-tpl'){openTplModal();return}
+  if(d.a==='sync'){fetchLivePrices(true);return}
+  if(d.a==='copy-wf'){copyText(GH_WORKFLOW,'Workflow kodu kopyalandı');return}
   if(d.a==='share'){openShare();return}
   if(d.a==='reshuffle'){S.advSeed=(S.advSeed+1)%99;sv();upd();return}
   if(d.a==='exp'){
-    const j=JSON.stringify(S),m=$('bm');
-    const er='Kopyalanamadı: kutudaki metni seçip kopyalayabilirsin.';
-    $('bk').value=j;
-    const fallback=()=>{
-      try{$('bk').select();document.execCommand('copy');m.textContent='Yedek kopyalandı.';showToast('Yedek kopyalandı');}
-      catch(x){m.textContent=er;}
-    };
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(j).then(()=>{m.textContent='Yedek kopyalandı.';showToast('Yedek kopyalandı')},fallback);
-    }else fallback();
+    const j=JSON.stringify(S);$('bk').value=j;
+    copyText(j,'Yedek kopyalandı');
+    const m=$('bm');if(m)m.textContent='Yedek kopyalandı.';
     return;
   }
   if(d.a==='imp'){
@@ -1661,7 +1971,6 @@ function handleAction(b){
   }
   if(d.v){S.view=d.v;window.scrollTo({top:0,behavior:'instant'});sv();render();return}
   if(d.del!==undefined){S.a.splice(+d.del,1);sv();render();return}
-  if(d.a==='add'){S.a.push({n:'Yeni varlık',h:'',t:''});sv();render();return}
   if(d.a==='eq'){
     const v=String(Math.round(10000/(S.a.length||1))/100).replace('.',',');
     S.a.forEach(x=>x.t=v);sv();render();return;
@@ -1676,7 +1985,29 @@ function handleAction(b){
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(b)handleAction(b)});
 $('mob-nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)handleAction(b)});
 
-// Share Modal Controls
+// Template Modal Events
+$('tpl-close').addEventListener('click',closeTplModal);
+$('tpl-modal').addEventListener('click',e=>{
+  if(e.target===$('tpl-modal')){closeTplModal();return}
+  const b=e.target.closest('[data-tpl]');
+  if(!b)return;
+  const val=b.dataset.tpl;
+  if(val==='CUSTOM'){
+    S.a.push({n:'Yeni varlık',ic:'other',cat:'other',sym:'',pm:'manual',q:'',p:'',h:'',t:''});
+  }else{
+    const [gName,idx]=val.split('::');
+    const grp=TEMPLATES.find(g=>g.grp===gName);
+    const it=grp&&grp.items[+idx];
+    if(it){
+      const lp=it.sym&&LIVE.prices[it.sym]?String(LIVE.prices[it.sym]).replace('.',','):'';
+      S.a.push({n:it.n,ic:it.ic,cat:it.cat,sym:it.sym,pm:it.pm,q:'',p:lp,h:'',t:''});
+    }
+  }
+  sv();closeTplModal();render();
+  showToast('Varlık eklendi');
+});
+
+// Share Modal Events
 $('sh-close').addEventListener('click',closeShare);
 $('share-modal').addEventListener('click',e=>{if(e.target===$('share-modal'))closeShare()});
 $('sh-priv').addEventListener('click',()=>{
@@ -1689,29 +2020,21 @@ $('sh-priv').addEventListener('click',()=>{
 function downloadPng(){
   if(!lastShareUrl)return;
   const a=document.createElement('a');
-  const dt=new Date().toISOString().slice(0,10);
-  a.href=lastShareUrl;a.download=`denge-portfoy-${dt}.png`;
+  a.href=lastShareUrl;a.download=`denge-portfoy-${new Date().toISOString().slice(0,10)}.png`;
   document.body.appendChild(a);a.click();a.remove();
   showToast('PNG indirildi');
 }
 $('sh-dl').addEventListener('click',downloadPng);
 $('sh-native').addEventListener('click',async()=>{
   if(!lastShareBlob)return;
-  const dt=new Date().toISOString().slice(0,10);
-  const file=new File([lastShareBlob],`denge-portfoy-${dt}.png`,{type:'image/png'});
+  const file=new File([lastShareBlob],`denge-portfoy-${new Date().toISOString().slice(0,10)}.png`,{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){
-    try{
-      await navigator.share({files:[file],title:'Denge — Portföy Özeti'});
-      showToast('Paylaşıldı');
-      return;
-    }catch(err){
-      if(err&&err.name==='AbortError')return;
-    }
+    try{await navigator.share({files:[file],title:'Denge — Portföy Özeti'});showToast('Paylaşıldı');return}
+    catch(err){if(err&&err.name==='AbortError')return}
   }
   downloadPng();
 });
 
-// Scroll shadow & resize/theme listeners
 window.addEventListener('scroll',()=>{const h=$('hdr');if(h)h.classList.toggle('scrolled',window.scrollY>8)},{passive:true});
 let rszT;window.addEventListener('resize',()=>{clearTimeout(rszT);rszT=setTimeout(()=>{if(S.view==='sepet')upd()},120)});
 if(window.matchMedia){
@@ -1720,6 +2043,7 @@ if(window.matchMedia){
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 render();
 genTouchIcon();
+fetchLivePrices(false);
 </script>
 </body>
 </html>
