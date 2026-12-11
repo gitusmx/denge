@@ -215,12 +215,11 @@ label{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
 }
 .a-head{display:flex;align-items:center;gap:11px;min-width:0}
 .a-ico{
-  width:38px;height:38px;border-radius:12px;flex:none;
-  display:grid;place-items:center;
-  background:color-mix(in srgb,var(--c) 15%,transparent);
-  color:var(--c);
+  width:42px;height:42px;border-radius:13px;flex:none;
+  display:block;overflow:hidden;
+  box-shadow:0 3px 10px -2px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.14);
 }
-.a-ico svg{width:20px;height:20px}
+.a-ico svg{width:100%;height:100%;display:block}
 .a-titles{min-width:0}
 .nm{font:500 clamp(16px,2.3vw,20px)/1.15 var(--f1);letter-spacing:-.04em;overflow-wrap:anywhere}
 .a-sub{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12px;color:var(--mut);flex-wrap:wrap}
@@ -452,7 +451,7 @@ textarea.in{
   transition:transform .12s ease,box-shadow .15s ease;
 }
 .tpl-btn:active{transform:scale(.97);box-shadow:inset 0 0 0 1.5px var(--acc)}
-.tpl-btn .a-ico{width:34px;height:34px;border-radius:10px}
+.tpl-btn .a-ico{width:38px;height:38px;border-radius:11px}
 .tpl-btn b{display:block;font-size:13.5px;line-height:1.2}
 .tpl-btn small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
 
@@ -564,21 +563,23 @@ const $=i=>document.getElementById(i),app=$('app');
 
 /* ===== 1. CRISP OFFLINE VECTOR LOGOS FOR EVERY ASSET TYPE ===== */
 const ICONS={
-  bist:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>`,
-  sp500:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/></svg>`,
-  stock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>`,
-  gold:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l2-6h8l2 6H6z"/><path d="M3 20l2-4h14l2 4H3z"/><path d="M12 3v3M7 5l1.5 2M17 5l-1.5 2"/></svg>`,
-  silver:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 20 8.5 16.5 20 7.5 20 4 8.5 12 2"/><path d="M4 8.5h16M12 2l-2.5 6.5L12 20l2.5-11.5L12 2z"/></svg>`,
-  commodity:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l6.2 6.8a8.5 8.5 0 1 1-12.4 0L12 2.7z"/></svg>`,
-  cash:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg>`,
-  fx:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.7 0-2.8.8-2.8 2s1.1 1.7 2.8 2 2.8.9 2.8 2.1-1.2 2-2.8 2c-1.1 0-2.1-.4-2.7-1.2M12 6.5v11"/></svg>`,
-  bond:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>`,
-  btc:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h5.5a3 3 0 0 1 0 6H9V6z"/><path d="M9 12h6.5a3 3 0 0 1 0 6H9v-6z"/><path d="M11 3v3M14 3v3M11 18v3M14 18v3M7 6h2M7 18h2"/></svg>`,
-  eth:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 5.5 12 12 16 18.5 12 12 2"/><polyline points="5.5 12 12 22 18.5 12"/></svg>`,
-  crypto:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>`,
-  home:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`,
-  land:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 17 9 13 15 16 21 12 21 20 3 20 3 17"/><path d="M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M12 12v3"/></svg>`,
-  other:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 13 12 18 21 13"/><polyline points="3 17 12 22 21 17"/></svg>`
+  bist:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#DC1424"/><circle cx="20.5" cy="24" r="10.5" fill="#fff"/><circle cx="23.2" cy="24" r="8.4" fill="#DC1424"/><polygon points="29.5,24 32.1,24.8 33.7,22.6 33.7,25.4 36.3,26.2 33.7,27 33.7,29.8 32.1,27.6 29.5,28.4 31.1,26.2" fill="#fff" transform="translate(-1.5 -2.2) scale(1.02)"/><path d="M7 40l8-6 6 3 11-9 9-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg>`,
+  sp500:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#fff"/><g fill="#D22630"><rect y="0" width="48" height="4"/><rect y="8" width="48" height="4"/><rect y="16" width="48" height="4"/><rect y="24" width="48" height="4"/><rect y="32" width="48" height="4"/><rect y="40" width="48" height="4"/></g><rect width="23" height="24" fill="#1B3B82"/><g fill="#fff"><circle cx="5.5" cy="5.5" r="1.4"/><circle cx="11.5" cy="5.5" r="1.4"/><circle cx="17.5" cy="5.5" r="1.4"/><circle cx="8.5" cy="10" r="1.4"/><circle cx="14.5" cy="10" r="1.4"/><circle cx="5.5" cy="14.5" r="1.4"/><circle cx="11.5" cy="14.5" r="1.4"/><circle cx="17.5" cy="14.5" r="1.4"/><circle cx="8.5" cy="19" r="1.4"/><circle cx="14.5" cy="19" r="1.4"/></g></svg>`,
+  stock:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#0F172A"/><path d="M12 14v20M24 10v24M36 16v22" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><rect x="8.5" y="20" width="7" height="11" rx="2" fill="#EF4444"/><rect x="20.5" y="14" width="7" height="14" rx="2" fill="#10B981"/><rect x="32.5" y="19" width="7" height="13" rx="2" fill="#10B981"/><path d="M7 37h34" stroke="#334155" stroke-width="1.5"/></svg>`,
+  gold:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="45%" stop-color="#F5B316"/><stop offset="100%" stop-color="#B4690E"/></linearGradient><linearGradient id="gg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3B2504"/><stop offset="100%" stop-color="#1E1302"/></linearGradient></defs><rect width="48" height="48" fill="url(#gg2)"/><polygon points="15,24 19,15 29,15 33,24" fill="url(#gg1)" stroke="#FFE88A" stroke-width="1"/><polygon points="7,35 11,26 22,26 25,35" fill="url(#gg1)" stroke="#FFE88A" stroke-width="1"/><polygon points="23,35 26,26 37,26 41,35" fill="url(#gg1)" stroke="#FFE88A" stroke-width="1"/><path d="M24 7v4M17 9l2 3M31 9l-2 3" stroke="#FFE57F" stroke-width="2" stroke-linecap="round"/></svg>`,
+  silver:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#64748B"/></linearGradient></defs><rect width="48" height="48" fill="#1E293B"/><polygon points="10,33 16,17 32,17 38,33" fill="url(#sg1)" stroke="#F8FAFC" stroke-width="1.2"/><polygon points="16,17 32,17 29,22 19,22" fill="#FFFFFF" opacity=".8"/><path d="M35 10l1.2 3.2L39.5 14.5l-3.3 1.2L35 19l-1.2-3.3-3.3-1.2 3.3-1.3z" fill="#F8FAFC"/></svg>`,
+  commodity:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#1C1917"/><path d="M24 8c0 0-12 13.5-12 21.5a12 12 0 0 0 24 0C36 21.5 24 8 24 8z" fill="#F59E0B"/><path d="M20 26a5 5 0 0 0 4 5.5" fill="none" stroke="#FEF3C7" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  cash:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#064E3B"/><rect x="7" y="13" width="34" height="22" rx="4" fill="#10B981" stroke="#A7F3D0" stroke-width="1.5"/><circle cx="24" cy="24" r="7" fill="#047857"/><text x="24" y="29" text-anchor="middle" fill="#ECFDF5" font-family="system-ui,sans-serif" font-weight="800" font-size="14">₺</text><circle cx="12" cy="24" r="2" fill="#A7F3D0"/><circle cx="36" cy="24" r="2" fill="#A7F3D0"/></svg>`,
+  usd:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#14532D"/><circle cx="24" cy="24" r="15" fill="#22C55E" stroke="#BBF7D0" stroke-width="2"/><text x="24" y="31" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="21">$</text></svg>`,
+  eur:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#1E3A8A"/><circle cx="24" cy="24" r="15" fill="#2563EB" stroke="#FACC15" stroke-width="2"/><text x="23" y="31" text-anchor="middle" fill="#FEF08A" font-family="system-ui,sans-serif" font-weight="800" font-size="21">€</text></svg>`,
+  fx:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#0D9488"/><circle cx="24" cy="24" r="14" fill="#14B8A6" stroke="#CCFBF1" stroke-width="2"/><text x="24" y="30" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="17">₮</text></svg>`,
+  bond:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#1E293B"/><path d="M24 8l13 5v11c0 8.5-5.6 14.5-13 17-7.4-2.5-13-8.5-13-17V13l13-5z" fill="#3B82F6" stroke="#93C5FD" stroke-width="1.5"/><path d="M18 24l4.5 4.5L31 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  btc:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#F7931A"/><circle cx="24" cy="24" r="18" fill="#F7931A" stroke="#FDE68A" stroke-width="1.5" opacity=".5"/><text x="24" y="32" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="900" font-size="25" transform="rotate(8 24 24)">₿</text></svg>`,
+  eth:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#627EEA"/><polygon points="24,8 14,24.5 24,30.5 34,24.5" fill="#fff"/><polygon points="24,8 24,30.5 34,24.5" fill="#C7D2FE"/><polygon points="24,33 14,27 24,40 34,27" fill="#fff"/><polygon points="24,33 24,40 34,27" fill="#C7D2FE"/></svg>`,
+  crypto:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="solg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00FFA3"/><stop offset="100%" stop-color="#DC1FFF"/></linearGradient></defs><rect width="48" height="48" fill="#0F172A"/><path d="M12 16h20l4-4H16l-4 4zm4 10h20l-4-4H12l4 4zm-4 10h20l4-4H16l-4 4z" fill="url(#solg)"/></svg>`,
+  home:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#38BDF8"/><rect y="34" width="48" height="14" fill="#22C55E"/><polygon points="24,10 8,23 40,23" fill="#EA580C"/><rect x="12" y="23" width="24" height="16" fill="#FFF7ED"/><rect x="21" y="29" width="6" height="10" rx="1" fill="#9A3412"/><rect x="15" y="26" width="4" height="4" rx=".8" fill="#FACC15"/><rect x="29" y="26" width="4" height="4" rx=".8" fill="#FACC15"/></svg>`,
+  land:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#7DD3FC"/><circle cx="37" cy="11" r="4.5" fill="#FDE047"/><path d="M0 32q12-7 24-2t24-2v20H0z" fill="#16A34A"/><path d="M0 37q16-5 30 0t18-2v13H0z" fill="#15803D"/><path d="M24 31s-7-7.5-7-12.5a7 7 0 0 1 14 0C31 23.5 24 31 24 31z" fill="#EF4444" stroke="#fff" stroke-width="1.5"/><circle cx="24" cy="18.5" r="2.5" fill="#fff"/></svg>`,
+  other:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="og1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient></defs><rect width="48" height="48" fill="url(#og1)"/><polygon points="24,11 36,18 24,25 12,18" fill="#fff"/><polygon points="12,24 24,31 36,24 36,28 24,35 12,28" fill="#DBEAFE" opacity=".85"/></svg>`
 };
 
 /* ===== 2. ASSET TEMPLATE CATALOG ===== */
@@ -600,8 +601,8 @@ const TEMPLATES=[
   {grp:'Nakit ve Sabit Getiri',items:[
     {n:'Para Piyasası',ic:'cash',cat:'cash',sym:'BGP',pm:'auto',sub:'BGP · Otomatik'},
     {n:'Mevduat / Nakit',ic:'cash',cat:'cash',sym:'',pm:'manual',sub:'Elle tutar'},
-    {n:'Dolar (USD)',ic:'fx',cat:'cash',sym:'USD',pm:'auto',sub:'USD · Otomatik'},
-    {n:'Euro (EUR)',ic:'fx',cat:'cash',sym:'EUR',pm:'auto',sub:'EUR · Otomatik'},
+    {n:'Dolar (USD)',ic:'usd',cat:'cash',sym:'USD',pm:'auto',sub:'USD · Otomatik'},
+    {n:'Euro (EUR)',ic:'eur',cat:'cash',sym:'EUR',pm:'auto',sub:'EUR · Otomatik'},
     {n:'Eurobond / Tahvil',ic:'bond',cat:'bond',sym:'',pm:'manual',sub:'Elle tutar'}
   ]},
   {grp:'Kripto Varlıklar',items:[
@@ -670,66 +671,178 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Fiyatları çek ve prices.json oluştur
+      - name: Çoklu kaynaktan fiyatları çek ve prices.json oluştur
         run: |
           python3 - << 'PY'
-          import json, urllib.request, datetime
+          import json, re, urllib.request, http.cookiejar, datetime
 
           TEFAS = ['OJK', 'BGP', 'KGM', 'AFA', 'AFT']
           BIST = ['ZPX30']
           prices = {}
+          sources = {}
+          UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
 
-          # 1) TEFAS fon fiyatları
-          today = datetime.date.today()
-          start = (today - datetime.timedelta(days=7)).strftime('%d.%m.%Y')
-          end = today.strftime('%d.%m.%Y')
-          for code in TEFAS:
-            try:
-              req = urllib.request.Request(
-                'https://www.tefas.gov.tr/api/DB/BindHistoryInfo',
-                data=f'fontip=YAT&fonkod={code}&bastarih={start}&bittarih={end}'.encode(),
-                headers={'Content-Type':'application/x-www-form-urlencoded','User-Agent':'Mozilla/5.0','Referer':'https://www.tefas.gov.tr/TarihselVeriler.aspx'}
-              )
-              res = json.loads(urllib.request.urlopen(req, timeout=15).read().decode())
-              rows = res.get('data') or []
-              if rows:
-                prices[code] = round(float(rows[-1]['FIYAT']), 6)
-            except Exception as e:
-              print('TEFAS skip', code, e)
+          def get_url(url, headers=None, data=None, opener=None, timeout=15):
+            h = {'User-Agent': UA, 'Accept-Language': 'tr-TR,tr;q=0.9,en;q=0.8'}
+            if headers: h.update(headers)
+            req = urllib.request.Request(url, data=data, headers=h)
+            fn = opener.open if opener else urllib.request.urlopen
+            with fn(req, timeout=timeout) as r:
+              return r.read().decode('utf-8', errors='ignore')
 
-          # 2) BIST BYF / Hisse ve Döviz (Yahoo Finance)
-          yahoo_map = {c: c + '.IS' for c in BIST}
-          yahoo_map.update({'USD': 'USDTRY=X', 'EUR': 'EURTRY=X'})
-          for k, ysym in yahoo_map.items():
-            try:
-              req = urllib.request.Request(
-                f'https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?range=5d&interval=1d',
-                headers={'User-Agent':'Mozilla/5.0'}
-              )
-              res = json.loads(urllib.request.urlopen(req, timeout=15).read().decode())
-              meta = res['chart']['result'][0]['meta']
-              prices[k] = round(float(meta['regularMarketPrice']), 4)
-            except Exception as e:
-              print('Yahoo skip', k, e)
+          def parse_tr_num(s):
+            s = s.strip().replace(' ', '')
+            if ',' in s and '.' in s: s = s.replace('.', '').replace(',', '.')
+            elif ',' in s: s = s.replace(',', '.')
+            v = float(s)
+            return round(v, 6) if v > 0 else None
 
-          # 3) Kripto (TRY)
+          # --- Bulk caches for fallback Turkish finance pages ---
+          bulk_cache = {}
+          def get_bulk(name, url):
+            if name not in bulk_cache:
+              try: bulk_cache[name] = get_url(url, timeout=18)
+              except Exception as e:
+                print('Bulk fail', name, e)
+                bulk_cache[name] = ''
+            return bulk_cache[name]
+
+          # --- TEFAS session opener ---
+          tefas_cj = http.cookiejar.CookieJar()
+          tefas_op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(tefas_cj))
+          tefas_ready = False
           try:
-            url = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,tether&vs_currencies=try'
-            cg = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'}), timeout=15).read().decode())
-            if 'bitcoin' in cg: prices['BTC'] = round(float(cg['bitcoin']['try']), 2)
-            if 'ethereum' in cg: prices['ETH'] = round(float(cg['ethereum']['try']), 2)
-            if 'solana' in cg: prices['SOL'] = round(float(cg['solana']['try']), 2)
-            if 'tether' in cg: prices['USDT'] = round(float(cg['tether']['try']), 4)
+            get_url('https://www.tefas.gov.tr/TarihselVeriler.aspx', opener=tefas_op, timeout=12)
+            tefas_ready = True
           except Exception as e:
-            print('Crypto skip', e)
+            print('TEFAS init skip:', e)
+
+          today = datetime.date.today()
+          start = (today - datetime.timedelta(days=10)).strftime('%d.%m.%Y')
+          end = today.strftime('%d.%m.%Y')
+
+          def fetch_tefas_fund(code):
+            # Kaynak 1: fon.org.tr (temiz sunucu taraflı HTML)
+            try:
+              html = get_url(f'https://fon.org.tr/fon/{code}', timeout=12)
+              m = re.search(r'(\d+[.,]\d{2,6})\s*(?:₺|TL)\s*/\s*pay', html, re.I)
+              if not m:
+                m = re.search(r'Birim\s*Fiyat[^0-9]{0,40}(\d+[.,]\d{2,6})', html, re.I)
+              if m:
+                v = parse_tr_num(m.group(1))
+                if v: return v, 'fon.org.tr'
+            except Exception as e:
+              print(code, 'fon.org.tr fail:', e)
+
+            # Kaynak 2: Resmi TEFAS API (cookie oturumu ile)
+            if tefas_ready:
+              try:
+                raw = get_url(
+                  'https://www.tefas.gov.tr/api/DB/BindHistoryInfo',
+                  data=f'fontip=YAT&fonkod={code}&bastarih={start}&bittarih={end}'.encode(),
+                  headers={'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest','Referer':'https://www.tefas.gov.tr/TarihselVeriler.aspx'},
+                  opener=tefas_op, timeout=12
+                )
+                rows = json.loads(raw).get('data') or []
+                if rows:
+                  v = round(float(rows[-1]['FIYAT']), 6)
+                  if v > 0: return v, 'tefas.gov.tr'
+              except Exception as e:
+                print(code, 'tefas.gov.tr fail:', e)
+
+            # Kaynak 3: ING Bank TEFAS tablosu (tek istekte tüm fonlar)
+            html = get_bulk('ing', 'https://www.ing.com.tr/tr/bilgi-destek/yatirim/fon-fiyatlari-detayli')
+            if html:
+              m = re.search(rf'\b{code}\s*[-–].{{0,180}}?>(\d+,\d{{4,6}})<', html, re.S)
+              if m:
+                v = parse_tr_num(m.group(1))
+                if v: return v, 'ing.com.tr'
+
+            # Kaynak 4: İstanbul Ticaret Gazetesi TEFAS tablosu
+            html = get_bulk('itg', 'https://istanbulticaretgazetesi.com/finans/fonlar')
+            if html:
+              m = re.search(rf'\b{code}\b.{{0,220}}?(\d+,\d{{4,6}})', html, re.S)
+              if m:
+                v = parse_tr_num(m.group(1))
+                if v: return v, 'istanbulticaretgazetesi'
+
+            # Kaynak 5: Fintables fon sayfası
+            try:
+              html = get_url(f'https://fintables.com/fonlar/{code}', timeout=12)
+              m = re.search(r'"price"\s*:\s*(\d+\.\d+)', html)
+              if m:
+                v = round(float(m.group(1)), 6)
+                if v > 0: return v, 'fintables.com'
+            except Exception as e:
+              print(code, 'fintables fail:', e)
+
+            return None, None
+
+          for code in TEFAS:
+            val, src = fetch_tefas_fund(code)
+            if val:
+              prices[code] = val
+              sources[code] = src
+
+          # --- BIST & Döviz (Yahoo query1 -> query2 -> ER-API fallback) ---
+          def fetch_yahoo(ysym):
+            for host in ('query1.finance.yahoo.com', 'query2.finance.yahoo.com'):
+              try:
+                raw = get_url(f'https://{host}/v8/finance/chart/{ysym}?range=5d&interval=1d', timeout=12)
+                meta = json.loads(raw)['chart']['result'][0]['meta']
+                v = round(float(meta['regularMarketPrice']), 4)
+                if v > 0: return v, host
+              except Exception as e:
+                print(ysym, host, 'fail:', e)
+            return None, None
+
+          for c in BIST:
+            v, src = fetch_yahoo(c + '.IS')
+            if v: prices[c] = v; sources[c] = src
+
+          for fx, ysym in [('USD', 'USDTRY=X'), ('EUR', 'EURTRY=X')]:
+            v, src = fetch_yahoo(ysym)
+            if not v:
+              try:
+                er = json.loads(get_url(f'https://open.er-api.com/v6/latest/{fx}', timeout=12))
+                v = round(float(er['rates']['TRY']), 4); src = 'open.er-api.com'
+              except Exception: pass
+            if v: prices[fx] = v; sources[fx] = src
+
+          # --- Kripto (Binance TRY -> CoinGecko TRY -> Yahoo USD*USDTRY) ---
+          for sym, cg_id in [('BTC','bitcoin'), ('ETH','ethereum'), ('SOL','solana'), ('USDT','tether')]:
+            # Kaynak 1: Binance
+            try:
+              b = json.loads(get_url(f'https://api.binance.com/api/v3/ticker/price?symbol={sym}TRY', timeout=10))
+              v = round(float(b['price']), 4 if sym=='USDT' else 2)
+              if v > 0: prices[sym] = v; sources[sym] = 'binance'; continue
+            except Exception: pass
+            # Kaynak 2: CoinGecko
+            try:
+              cg = json.loads(get_url(f'https://api.coingecko.com/api/v3/simple/price?ids={cg_id}&vs_currencies=try', timeout=12))
+              v = round(float(cg[cg_id]['try']), 4 if sym=='USDT' else 2)
+              if v > 0: prices[sym] = v; sources[sym] = 'coingecko'; continue
+            except Exception: pass
+            # Kaynak 3: Yahoo USD * USDTRY
+            if 'USD' in prices and sym != 'USDT':
+              vu, _ = fetch_yahoo(f'{sym}-USD')
+              if vu: prices[sym] = round(vu * prices['USD'], 2); sources[sym] = 'yahoo'
+
+          # Önceki prices.json varsa eksik kalanları koru (hiçbir varlık sıfırlanmasın)
+          try:
+            old = json.load(open('prices.json', encoding='utf-8')).get('prices', {})
+            for k, v in old.items():
+              if k not in prices and v: prices[k] = v
+          except Exception: pass
 
           out = {
             'updatedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            'prices': prices
+            'prices': prices,
+            'sources': sources
           }
           with open('prices.json', 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, indent=2)
-          print('Updated:', out)
+          print('SONUÇ:', json.dumps(out, ensure_ascii=False))
           PY
       - name: prices.json kaydet
         run: |
@@ -773,7 +886,9 @@ function inferIcon(name,cat,sym){
   if(/arsa|tarla|arazi|emlak|ticari/.test(s))return 'land';
   if(/s&p|sp500|nasdaq|abd|yabancı|afa|aft/.test(s))return 'sp500';
   if(/bist|zpx30/.test(s))return 'bist';
-  if(/usd|dolar|eur|euro|döviz|usdt/.test(s))return 'fx';
+  if(/usd|dolar/.test(s))return 'usd';
+  if(/eur|euro/.test(s))return 'eur';
+  if(/döviz|usdt/.test(s))return 'fx';
   if(cat==='cash')return 'cash';
   if(cat==='bond')return 'bond';
   if(cat==='crypto')return 'crypto';
