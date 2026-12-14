@@ -890,7 +890,7 @@ function inferIcon(name,cat,sym){
 
 const DEF=()=>({
   cur:'₺',cash:'',mode:'buy',view:'sepet',
-  theme:'iznik',scheme:'system',advSeed:0,chartTab:'auto',
+  theme:'iznik',scheme:'system',advSeed:0,chartTab:'auto',ghToken:'',
   a:[
     {n:'BIST 30',ic:'bist',cat:'equity',sym:'ZPX30',pm:'auto',q:'',p:'',h:'',t:'15'},
     {n:'S&P 500',ic:'sp500',cat:'equity',sym:'AFA',pm:'auto',q:'',p:'',h:'',t:'15'},
@@ -908,6 +908,7 @@ if(!['system','light','dark'].includes(S.scheme))S.scheme='system';
 if(!['sepet','analiz','ayar'].includes(S.view))S.view='sepet';
 if(typeof S.advSeed!=='number')S.advSeed=0;
 if(!['auto','cur','post','w'].includes(S.chartTab))S.chartTab='auto';
+if(typeof S.ghToken!=='string')S.ghToken='';
 
 // Migrate any older saved assets cleanly without losing existing amounts
 S.a=S.a.map(x=>{
@@ -961,18 +962,22 @@ function getHeldValue(a){
   return num(a.h);
 }
 
-async function fetchLivePrices(manual=false){
-  const urls=['./prices.json?t='+Date.now()];
+function getRepoInfo(){
   try{
     const host=location.hostname||'';
     if(host.endsWith('.github.io')){
       const user=host.split('.')[0];
       const seg=location.pathname.split('/').filter(Boolean)[0];
-      const repo=seg||host;
-      urls.unshift(`https://raw.githubusercontent.com/${user}/${repo}/main/prices.json?t=${Date.now()}`);
+      return{user,repo:seg||host};
     }
   }catch(e){}
+  return null;
+}
 
+async function readPricesJson(){
+  const urls=['./prices.json?t='+Date.now()];
+  const gh=getRepoInfo();
+  if(gh)urls.unshift(`https://raw.githubusercontent.com/${gh.user}/${gh.repo}/main/prices.json?t=${Date.now()}`);
   let best=null;
   for(const u of urls){
     try{
@@ -980,39 +985,110 @@ async function fetchLivePrices(manual=false){
       if(!res.ok)continue;
       const d=await res.json();
       if(d&&d.prices&&typeof d.prices==='object'){
-        if(!best||(d.updatedAt&&(!best.updatedAt||new Date(d.updatedAt)>new Date(best.updatedAt)))){
-          best=d;
-        }
+        if(!best||(d.updatedAt&&(!best.updatedAt||new Date(d.updatedAt)>new Date(best.updatedAt))))best=d;
       }
     }catch(e){}
   }
+  return best;
+}
 
-  if(best){
-    const norm={};
-    Object.entries(best.prices).forEach(([k,v])=>{norm[String(k).trim().toUpperCase()]=Number(v)});
-    LIVE.prices=norm;
-    LIVE.updatedAt=best.updatedAt||null;
-    LIVE.status='ok';
-    let matched=0;
-    S.a.forEach(a=>{
-      const code=(a.sym||inferSym(a.n)||'').trim().toUpperCase();
-      if(code&&norm[code]>0){
-        if(!a.sym)a.sym=code;
-        if(!a.pmLock)a.pm='auto';
-        a.p=String(norm[code]).replace('.',',');
-        matched++;
+async function fetchDirectFxCrypto(norm){
+  // Direct browser CORS-enabled live prices for FX & Crypto
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});
+    if(r.ok){
+      const d=await r.json();
+      if(d&&d.rates&&d.rates.TRY>0){
+        norm.USD=Number(d.rates.TRY.toFixed(4));
+        if(d.rates.EUR>0)norm.EUR=Number((d.rates.TRY/d.rates.EUR).toFixed(4));
       }
-    });
-    sv();render();
-    if(manual){
-      const dStr=LIVE.updatedAt?new Date(LIVE.updatedAt).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
-      showToast(`${matched} varlık güncellendi (${dStr})`);
     }
+  }catch(e){}
+  try{
+    const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,tether&vs_currencies=try',{cache:'no-store'});
+    if(r.ok){
+      const cg=await r.json();
+      if(cg.bitcoin&&cg.bitcoin.try)norm.BTC=Number(cg.bitcoin.try);
+      if(cg.ethereum&&cg.ethereum.try)norm.ETH=Number(cg.ethereum.try);
+      if(cg.solana&&cg.solana.try)norm.SOL=Number(cg.solana.try);
+      if(cg.tether&&cg.tether.try)norm.USDT=Number(cg.tether.try);
+    }
+  }catch(e){}
+}
+
+let isSyncing=false;
+async function fetchLivePrices(manual=false){
+  if(isSyncing)return;
+  const gh=getRepoInfo();
+  const tok=(S.ghToken||'').trim();
+
+  // If user tapped Refresh and configured GitHub Token, trigger remote workflow_dispatch!
+  if(manual&&gh&&tok){
+    isSyncing=true;
+    const sb=$('sync-btn');
+    if(sb)sb.innerHTML='⏳ Güncelleniyor (~20 sn)...';
+    showToast('GitHub üzerinden canlı fiyatlar çekiliyor...');
+    const prevTs=LIVE.updatedAt||'';
+    try{
+      const disp=await fetch(`https://api.github.com/repos/${gh.user}/${gh.repo}/actions/workflows/fiyat-guncelle.yml/dispatches`,{
+        method:'POST',
+        headers:{'Authorization':`Bearer ${tok}`,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
+        body:JSON.stringify({ref:'main'})
+      });
+      if(disp.status===204||disp.ok){
+        for(let k=0;k<10;k++){
+          await new Promise(r=>setTimeout(r,4500));
+          const latest=await readPricesJson();
+          if(latest&&latest.updatedAt&&latest.updatedAt!==prevTs){
+            isSyncing=false;
+            applyPricesData(latest,true);
+            return;
+          }
+        }
+        showToast('İşlem sürüyor, birazdan tekrar dokunabilirsin');
+      }else if(disp.status===401||disp.status===403){
+        showToast('GitHub Token geçersiz veya Actions yetkisi eksik');
+      }else{
+        showToast('Tetiklenemedi (kod: '+disp.status+')');
+      }
+    }catch(e){
+      showToast('Bağlantı hatası');
+    }
+    isSyncing=false;
+  }
+
+  const best=await readPricesJson();
+  if(best){
+    await applyPricesData(best,manual,true);
     return;
   }
   LIVE.status='none';
   if(manual)showToast('prices.json bulunamadı — Ayarlar’dan kurulum yapabilirsin');
   upd();
+}
+
+async function applyPricesData(best,manual=false,alsoDirect=false){
+  const norm={};
+  Object.entries(best.prices).forEach(([k,v])=>{norm[String(k).trim().toUpperCase()]=Number(v)});
+  if(alsoDirect&&manual)await fetchDirectFxCrypto(norm);
+  LIVE.prices=norm;
+  LIVE.updatedAt=best.updatedAt||null;
+  LIVE.status='ok';
+  let matched=0;
+  S.a.forEach(a=>{
+    const code=(a.sym||inferSym(a.n)||'').trim().toUpperCase();
+    if(code&&norm[code]>0){
+      if(!a.sym)a.sym=code;
+      if(!a.pmLock)a.pm='auto';
+      a.p=String(norm[code]).replace('.',',');
+      matched++;
+    }
+  });
+  sv();render();
+  if(manual){
+    const dStr=LIVE.updatedAt?new Date(LIVE.updatedAt).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+    showToast(`${matched} varlık güncellendi (${dStr})`);
+  }
 }
 
 function applyTheme(){
@@ -1637,9 +1713,21 @@ const vAyar=()=>{
         <li>Kopyaladığın kodu yapıştırıp <b>Commit</b> et. Sonra <b>Actions</b> sekmesinden <b>Fiyatları Güncelle → Run workflow</b> diyerek ilk fiyat dosyasını oluştur.</li>
       </ol>
     </details>
-    <div class="gl" style="margin-bottom:0">
+    <div class="gl">
       <button data-a="copy-wf" class="pill-btn primary">Workflow Kodunu Kopyala</button>
       <button data-a="sync">Fiyatları Şimdi Kontrol Et</button>
+    </div>
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--ln2)">
+      <label for="ghtok">Uygulama içinden anlık yenileme (İsteğe bağlı GitHub Token)</label>
+      <input class="in" id="ghtok" type="password" data-k="ghToken" value="${E(S.ghToken||'')}" placeholder="github_pat_..." autocomplete="off" spellcheck="false" style="font-size:15px">
+      <details class="setup-box" style="margin-top:8px">
+        <summary>Token nasıl alınır? (Tek seferlik) ▾</summary>
+        <ol class="step-ol">
+          <li>GitHub’da <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b> aç.</li>
+          <li><b>Repository access</b> kısmından sadece <b>denge</b> reponu seç.</li>
+          <li><b>Permissions → Repository permissions → Actions</b> seçeneğini <b>Read and write</b> yapıp token’ı oluştur ve buraya yapıştır.</li>
+        </ol>
+      </details>
     </div>
   </div>
 
