@@ -961,34 +961,56 @@ function getHeldValue(a){
 }
 
 async function fetchLivePrices(manual=false){
+  const urls=['./prices.json?t='+Date.now()];
   try{
-    const res=await fetch('./prices.json?t='+Date.now(),{cache:'no-store'});
-    if(!res.ok)throw new Error('no-file');
-    const data=await res.json();
-    if(data&&data.prices&&typeof data.prices==='object'){
-      const norm={};
-      Object.entries(data.prices).forEach(([k,v])=>{norm[String(k).trim().toUpperCase()]=Number(v)});
-      LIVE.prices=norm;
-      LIVE.updatedAt=data.updatedAt||null;
-      LIVE.status='ok';
-      let matched=0;
-      S.a.forEach(a=>{
-        const code=(a.sym||inferSym(a.n)||'').trim().toUpperCase();
-        if(code&&norm[code]>0){
-          if(!a.sym)a.sym=code;
-          if(!a.pmLock)a.pm='auto';
-          a.p=String(norm[code]).replace('.',',');
-          matched++;
-        }
-      });
-      sv();render();
-      if(manual)showToast(`${matched} varlık fiyatı güncellendi`);
-      return;
+    const host=location.hostname||'';
+    if(host.endsWith('.github.io')){
+      const user=host.split('.')[0];
+      const seg=location.pathname.split('/').filter(Boolean)[0];
+      const repo=seg||host;
+      urls.unshift(`https://raw.githubusercontent.com/${user}/${repo}/main/prices.json?t=${Date.now()}`);
     }
-  }catch(e){
-    LIVE.status='none';
-    if(manual)showToast('prices.json bulunamadı — Ayarlar’dan kurulum yapabilirsin');
+  }catch(e){}
+
+  let best=null;
+  for(const u of urls){
+    try{
+      const res=await fetch(u,{cache:'no-store'});
+      if(!res.ok)continue;
+      const d=await res.json();
+      if(d&&d.prices&&typeof d.prices==='object'){
+        if(!best||(d.updatedAt&&(!best.updatedAt||new Date(d.updatedAt)>new Date(best.updatedAt)))){
+          best=d;
+        }
+      }
+    }catch(e){}
   }
+
+  if(best){
+    const norm={};
+    Object.entries(best.prices).forEach(([k,v])=>{norm[String(k).trim().toUpperCase()]=Number(v)});
+    LIVE.prices=norm;
+    LIVE.updatedAt=best.updatedAt||null;
+    LIVE.status='ok';
+    let matched=0;
+    S.a.forEach(a=>{
+      const code=(a.sym||inferSym(a.n)||'').trim().toUpperCase();
+      if(code&&norm[code]>0){
+        if(!a.sym)a.sym=code;
+        if(!a.pmLock)a.pm='auto';
+        a.p=String(norm[code]).replace('.',',');
+        matched++;
+      }
+    });
+    sv();render();
+    if(manual){
+      const dStr=LIVE.updatedAt?new Date(LIVE.updatedAt).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+      showToast(`${matched} varlık güncellendi (${dStr})`);
+    }
+    return;
+  }
+  LIVE.status='none';
+  if(manual)showToast('prices.json bulunamadı — Ayarlar’dan kurulum yapabilirsin');
   upd();
 }
 
@@ -1703,7 +1725,7 @@ function upd(){
     if(sb){
       const rfSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`;
       if(LIVE.status==='ok'&&LIVE.updatedAt){
-        const dt=new Date(LIVE.updatedAt).toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+        const dt=new Date(LIVE.updatedAt).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
         sb.classList.add('live');
         sb.innerHTML=`${rfSvg} Fiyatlar güncel (${dt})`;
       }else{
