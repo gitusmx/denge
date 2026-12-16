@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T17:28:14.857723+00:00",
+  "updatedAt": "2026-12-16T22:40:47.918144+00:00",
   "prices": {
     "AFA": 1.200829,
     "AFT": 0.794417,
@@ -7,12 +7,12 @@
     "KGM": 2.084909,
     "OJK": 12.271544,
     "ZPX30": 182.95,
-    "USD": 51.2711,
-    "EUR": 54.7589,
-    "BTC": 2201106.0,
-    "ETH": 67357.0,
-    "SOL": 2747.04,
-    "USDT": 51.23
+    "USD": 51.2992,
+    "EUR": 54.7198,
+    "BTC": 2261747.0,
+    "ETH": 69600.0,
+    "SOL": 2790.0,
+    "USDT": 51.22
   },
   "sources": {
     "AFA": "tefas-api (2026-12-16)",
@@ -23,9 +23,9 @@
     "ZPX30": "query1.finance.yahoo.com",
     "USD": "query1.finance.yahoo.com",
     "EUR": "query1.finance.yahoo.com",
-    "BTC": "coingecko",
-    "ETH": "coingecko",
-    "SOL": "coingecko",
-    "USDT": "coingecko"
+    "BTC": "binance",
+    "ETH": "binance",
+    "SOL": "binance",
+    "USDT": "binance"
   }
 }
