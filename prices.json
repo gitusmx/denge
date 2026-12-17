@@ -1,31 +1,31 @@
 {
-  "updatedAt": "2026-12-16T22:40:47.918144+00:00",
+  "updatedAt": "2026-12-17T13:38:05.640086+00:00",
   "prices": {
-    "AFA": 1.200829,
-    "AFT": 0.794417,
-    "BGP": 7.332721,
-    "KGM": 2.084909,
-    "OJK": 12.271544,
-    "ZPX30": 182.95,
-    "USD": 51.2992,
-    "EUR": 54.7198,
-    "BTC": 2261747.0,
-    "ETH": 69600.0,
-    "SOL": 2790.0,
-    "USDT": 51.22
+    "AFA": 1.187033,
+    "AFT": 0.79825,
+    "BGP": 7.340066,
+    "KGM": 2.050096,
+    "OJK": 12.178689,
+    "ZPX30": 187.1,
+    "USD": 51.3018,
+    "EUR": 55.0665,
+    "BTC": 2333284.0,
+    "ETH": 73696.0,
+    "SOL": 2917.36,
+    "USDT": 51.27
   },
   "sources": {
-    "AFA": "tefas-api (2026-12-16)",
-    "AFT": "tefas-api (2026-12-16)",
-    "BGP": "tefas-api (2026-12-16)",
-    "KGM": "tefas-api (2026-12-16)",
-    "OJK": "tefas-api (2026-12-16)",
+    "AFA": "tefas-api (2026-12-17)",
+    "AFT": "tefas-api (2026-12-17)",
+    "BGP": "tefas-api (2026-12-17)",
+    "KGM": "tefas-api (2026-12-17)",
+    "OJK": "tefas-api (2026-12-17)",
     "ZPX30": "query1.finance.yahoo.com",
     "USD": "query1.finance.yahoo.com",
     "EUR": "query1.finance.yahoo.com",
-    "BTC": "binance",
-    "ETH": "binance",
-    "SOL": "binance",
-    "USDT": "binance"
+    "BTC": "coingecko",
+    "ETH": "coingecko",
+    "SOL": "coingecko",
+    "USDT": "coingecko"
   }
 }
